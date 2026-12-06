@@ -1,0 +1,14 @@
+---
+import { RING_SIZES } from '../data/site';
+---
+<div class="table-wrap">
+  <table class="size-table">
+    <caption class="sr-only">Розмірна сітка кілець ringic</caption>
+    <thead>
+      <tr><th scope="col">Розмір</th><th scope="col">Діаметр кільця, мм</th><th scope="col">Охоплення пальця, мм</th></tr>
+    </thead>
+    <tbody>
+      {RING_SIZES.map((s) => <tr><td>{s.size}</td><td>{s.diameter}</td><td>{s.circumference}</td></tr>)}
+    </tbody>
+  </table>
+</div>

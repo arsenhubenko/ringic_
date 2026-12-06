@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Політика конфіденційності', path: '/polityka-konfidentsiinosti/' },
+];
+const gaOn = Boolean(import.meta.env.PUBLIC_GA_ID);
+---
+<Base
+  title="Політика конфіденційності | ringic"
+  description="Які дані збирає сайт ringic, навіщо і як ними керувати."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <article class="container section" style="padding-top:28px">
+    <h1 class="display h1">Політика конфіденційності</h1>
+    <div class="prose" style="margin-top:24px">
+      <p>Оновлено: 4 грудня 2026 року.</p>
+      <h2>Які дані ми збираємо</h2>
+      <p>Сайт не має реєстрації, кошика й форм, тому ми не просимо і не зберігаємо ваше ім'я, телефон, адресу чи email.</p>
+      {gaOn ? (
+        <p>Сайт використовує Google Analytics 4. Сервіс за допомогою файлів cookie збирає знеособлену статистику: які сторінки ви переглядали, скільки часу провели на сайті, з якого пристрою й міста зайшли. Ми використовуємо ці дані лише для того, щоб розуміти, які сторінки цікаві відвідувачам. Дані обробляє Google LLC відповідно до своєї <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">політики конфіденційності</a>.</p>
+      ) : (
+        <p>Наразі сайт не використовує сервісів аналітики й файлів cookie для відстеження.</p>
+      )}
+      <h2>Як відмовитися</h2>
+      <p>Ви можете заборонити або видалити файли cookie в налаштуваннях браузера. Сайт продовжить працювати.</p>
+      <h2>Контакти</h2>
+      <p>З питань щодо даних пишіть нам в <a href={SITE.instagram} rel="noopener" target="_blank">Instagram {SITE.instagramHandle}</a>.</p>
+    </div>
+  </article>
+</Base>

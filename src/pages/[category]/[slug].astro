@@ -1,0 +1,262 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SizeTable from '../../components/SizeTable.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import { getReviews, reviewsLd } from '../../lib/reviews';
+import { CATEGORIES, SITE, sizeDiameter } from '../../data/site';
+import { getProducts, categorySlug, productUrl, type Product } from '../../lib/products';
+import { absoluteUrl, breadcrumbLd, colorSlug, formatPrice } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return products.map((product) => ({ params: { category: categorySlug(product.data.category), slug: product.id }, props: { product, all: products } }));
+}
+
+interface Props {
+  product: Product;
+  all: Product[];
+}
+const { product, all } = Astro.props;
+const p = product.data;
+const cat = CATEGORIES[p.category];
+const { Content } = await render(product);
+const url = productUrl(product);
+
+// Усі фото: спершу варіанти кольору, потім додаткові.
+const photos = [...p.variants.map((v) => ({ image: v.image, alt: v.alt })), ...p.gallery];
+
+// Схожі товари: та сама категорія, потім парні, без поточного.
+const related = all
+  .filter((x) => x.id !== product.id)
+  .sort((a, b) => Number(b.data.category === p.category) - Number(a.data.category === p.category) || a.data.order - b.data.order)
+  .slice(0, 4);
+
+const productReviews = (await getReviews()).filter((r) => r.data.product === product.id);
+const reviewData = reviewsLd(productReviews);
+
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: cat.h1, path: cat.path },
+  { name: p.name, path: url },
+];
+
+const ldImages = await Promise.all(
+  photos.map(async (ph) => absoluteUrl((await getImage({ src: ph.image, width: 1200, format: 'jpg' })).src, Astro.site)),
+);
+const offer = (offerUrl: string) => ({
+  '@type': 'Offer',
+  url: absoluteUrl(offerUrl, Astro.site),
+  priceCurrency: SITE.currency,
+  price: p.price,
+  availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+  itemCondition: 'https://schema.org/NewCondition',
+});
+const brand = { '@type': 'Brand', name: SITE.name };
+
+// Один колір — звичайний Product. Кілька кольорів — ProductGroup з варіантами:
+// кожен варіант має свою адресу з ?kolir=..., яка відкриває сторінку з потрібним кольором.
+const productLd =
+  p.variants.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'ProductGroup',
+        name: p.name,
+        description: p.description,
+        url: absoluteUrl(url, Astro.site),
+        productGroupID: product.id,
+        brand,
+        material: p.material,
+        category: cat.h1,
+        variesBy: ['https://schema.org/color'],
+        ...reviewData,
+        hasVariant: p.variants.map((v, i) => ({
+          '@type': 'Product',
+          name: `${p.name} — ${v.color.toLowerCase()}`,
+          sku: `${product.id}-${colorSlug(v.color)}`,
+          color: v.color,
+          image: ldImages[i],
+          offers: offer(`${url}?kolir=${colorSlug(v.color)}`),
+        })),
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: p.name,
+        description: p.description,
+        image: ldImages,
+        sku: product.id,
+        brand,
+        material: p.material,
+        color: p.variants[0].color,
+        category: cat.h1,
+        offers: offer(url),
+        ...reviewData,
+      };
+
+const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
+---
+<Base title={title} description={p.description} image={photos[0].image} imageAlt={photos[0].alt} ogType="product" jsonLd={[breadcrumbLd(crumbs, Astro.site), productLd]} active={p.category}>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <div class="container product" data-product>
+    <div class="product__gallery">
+      <div class="product__main">
+        {photos.map((ph, i) => (
+          <div data-photo={i} hidden={i !== 0}>
+            <Image src={ph.image} alt={ph.alt} widths={[480, 720, 960]} sizes="(max-width: 1000px) 100vw, 620px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          </div>
+        ))}
+      </div>
+      {photos.length > 1 && (
+        <div class="thumbs">
+          {photos.map((ph, i) => (
+            <button type="button" class="thumb" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Фото ${i + 1}`}>
+              <Image src={ph.image} alt="" widths={[160, 240]} sizes="140px" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="product__info">
+      <p class="eyebrow" style="margin:0">{p.pair ? 'Парна прикраса' : cat.menu}</p>
+      <h1 class="display">{p.name}</h1>
+      <div class="price-row">
+        <span class="price">{formatPrice(p.price)}</span>
+        <span class="stock-badge">{p.inStock ? 'В наявності' : 'Немає в наявності'}</span>
+      </div>
+      <p class="product__lead">{p.description}</p>
+
+      {p.variants.length > 1 && (
+        <div class="option">
+          <div class="option__head"><span>Колір: <span class="muted" data-color-name>{p.variants[0].color}</span></span></div>
+          <div class="swatches">
+            {p.variants.map((v, i) => (
+              <button type="button" class="swatch" data-show={i} data-color={v.color} data-slug={colorSlug(v.color)} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="swatch__dot" style={`background:${v.swatch}`} aria-hidden="true"></span>{v.color}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {p.sizes && p.sizes.length > 0 && (
+        <div class="option">
+          <div class="option__head">
+            <span>Розмір: <span class="muted" data-size-name>оберіть</span></span>
+            <a href="#size">Як визначити розмір</a>
+          </div>
+          <div class="sizes">
+            {p.sizes.map((s) => (
+              <button type="button" class="size-btn" data-size={s} data-mm={sizeDiameter(s)} aria-pressed="false">
+                <b>{s}</b><small>{sizeDiameter(s)} мм</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="buy">
+        <button type="button" class="btn btn--gold" data-add-to-cart style="width:100%;min-height:56px;font-size:16px">Додати в кошик</button>
+        <p data-cart-note hidden role="status">Онлайн-оформлення скоро запрацює. Щоб замовити зараз, <a href={SITE.instagram} rel="noopener" target="_blank" style="color:var(--gold)">напишіть нам в Instagram</a> — назвіть прикрасу{p.variants.length > 1 ? ', колір' : ''}{p.sizes ? ' і розмір' : ''}.</p>
+      </div>
+
+      <dl class="specs">
+        <dt>Матеріал</dt><dd>{p.material}</dd>
+        {p.sizes && <><dt>Розміри</dt><dd>{p.sizes.join(', ')}</dd></>}
+        {p.sizeNote && <><dt>Розмір</dt><dd>{p.sizeNote}</dd></>}
+        {p.variants.length > 1 && <><dt>Кольори</dt><dd>{p.variants.map((v) => v.color).join(', ')}</dd></>}
+        {p.specs.map((s) => <><dt>{s.label}</dt><dd>{s.value}</dd></>)}
+        <dt>Упаковка</dt><dd><a href="/oplata-i-dostavka/#upakovka" style="color:var(--gold)">Подарункова коробочка з бантом</a></dd>
+      </dl>
+    </div>
+  </div>
+
+  <section class="container section section--tight">
+    <h2 class="display h2">Опис</h2>
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+
+  {p.category === 'rings' && (
+    <section id="size" class="surface">
+      <div class="container section split" style="align-items:flex-start">
+        <div>
+          <h2 class="display h2">Як визначити розмір</h2>
+          <p class="lead">Оберніть нитку навколо пальця, позначте місце перетину й виміряйте довжину лінійкою — це охоплення. Або виміряйте внутрішній діаметр кільця, яке вам підходить. <a href="/rozmirna-sitka/" style="color:var(--gold)">Детальніше про заміри</a></p>
+        </div>
+        <SizeTable />
+      </div>
+    </section>
+  )}
+
+  {productReviews.length > 0 && (
+    <section id="vidguky" class="container section" style="padding-bottom:0">
+      <div class="section-head">
+        <h2 class="display h2">Відгуки</h2>
+        <a href="/vidguky/">Усі відгуки →</a>
+      </div>
+      <div class="review-grid">
+        {productReviews.map((r) => <ReviewCard review={r} showProduct={false} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="container section">
+    <h2 class="display h2" style="margin-bottom:28px">Вам також може сподобатися</h2>
+    <div class="product-grid">
+      {related.map((r) => <ProductCard product={r} />)}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-product]');
+  if (root) {
+    const photos = [...root.querySelectorAll<HTMLElement>('[data-photo]')];
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>('.thumb')];
+    const swatches = [...root.querySelectorAll<HTMLButtonElement>('.swatch')];
+    const colorName = root.querySelector<HTMLElement>('[data-color-name]');
+
+    const show = (i: number) => {
+      photos.forEach((ph, k) => (ph.hidden = k !== i));
+      thumbs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+      swatches.forEach((s, k) => s.setAttribute('aria-pressed', String(k === i)));
+      const sw = swatches[i];
+      if (sw && colorName) colorName.textContent = sw.dataset.color ?? '';
+    };
+    [...thumbs, ...swatches].forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.show))));
+
+    // Колір в адресі: ?kolir=chornyi відкриває сторінку з чорним варіантом.
+    swatches.forEach((sw) =>
+      sw.addEventListener('click', () => {
+        const u = new URL(location.href);
+        u.searchParams.set('kolir', sw.dataset.slug ?? '');
+        history.replaceState(null, '', u);
+      }),
+    );
+    const wanted = new URLSearchParams(location.search).get('kolir');
+    const pre = swatches.findIndex((sw) => sw.dataset.slug === wanted);
+    if (pre > 0) show(pre);
+
+    const addBtn = root.querySelector<HTMLButtonElement>('[data-add-to-cart]');
+    const cartNote = root.querySelector<HTMLElement>('[data-cart-note]');
+    addBtn?.addEventListener('click', () => {
+      if (cartNote) cartNote.hidden = false;
+    });
+
+    const sizeName = root.querySelector<HTMLElement>('[data-size-name]');
+    const sizeBtns = [...root.querySelectorAll<HTMLButtonElement>('.size-btn')];
+    sizeBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        sizeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        if (sizeName) sizeName.textContent = `${b.dataset.size} (${b.dataset.mm} мм)`;
+      }),
+    );
+  }
+</script>

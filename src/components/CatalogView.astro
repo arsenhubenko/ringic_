@@ -1,0 +1,229 @@
+---
+// Сторінка-список товарів: категорія або посадкова сторінка (чорні каблучки, чоловічі прикраси).
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ProductCard from './ProductCard.astro';
+import type { CategoryKey, ListingInfo } from '../data/site';
+import { productUrl, type Product } from '../lib/products';
+import { absoluteUrl, breadcrumbLd, plural, type Crumb } from '../lib/seo';
+
+interface Props {
+  info: ListingInfo;
+  items: Product[];
+  crumbs: Crumb[];
+  active?: CategoryKey;
+}
+const { info: cat, items, crumbs, active } = Astro.props;
+
+// Значення для фільтрів беруться з самих товарів, тож нові кольори/матеріали з'являться автоматично.
+const count = (values: string[]) => {
+  const map = new Map<string, number>();
+  values.forEach((v) => map.set(v, (map.get(v) ?? 0) + 1));
+  return [...map.entries()].sort((a, b) => b[1] - a[1]);
+};
+const colors = count(items.flatMap((p) => p.data.filterColors));
+const materials = count(items.map((p) => p.data.material));
+const sizes = [...new Set(items.flatMap((p) => p.data.sizes ?? []))].sort((a, b) => a - b);
+const prices = items.map((p) => p.data.price);
+const minPrice = Math.min(...prices);
+const maxPrice = Math.max(...prices);
+
+const jsonLd = [
+  breadcrumbLd(crumbs, Astro.site),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: cat.h1,
+    description: cat.description,
+    url: absoluteUrl(cat.path, Astro.site),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absoluteUrl(productUrl(p), Astro.site),
+        name: p.data.name,
+      })),
+    },
+  },
+];
+---
+<Base title={cat.title} description={cat.description} image={items[0]?.data.variants[0].image} jsonLd={jsonLd} active={active}>
+  <Breadcrumbs crumbs={crumbs} />
+  <div class="container page-head">
+    <h1 class="display h1">{cat.h1}</h1>
+    <p>{cat.intro}</p>
+    {cat.links && cat.links.length > 0 && (
+      <nav class="quick-links" aria-label="Добірки">
+        {cat.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    )}
+  </div>
+
+  <div class="container catalog">
+    <aside class="filters" id="filters" aria-label="Фільтри">
+      <div class="filters__close">
+        <strong>Фільтри</strong>
+        <button type="button" class="icon-btn" data-filters-close aria-label="Закрити фільтри">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      {colors.length > 1 && (
+        <fieldset>
+          <legend>Колір</legend>
+          {colors.map(([c, n]) => (
+            <label class="check"><input type="checkbox" name="color" value={c} /><span>{c}</span><span class="count">{n}</span></label>
+          ))}
+        </fieldset>
+      )}
+
+      {materials.length > 1 && (
+        <fieldset>
+          <legend>Матеріал</legend>
+          {materials.map(([m, n]) => (
+            <label class="check"><input type="checkbox" name="material" value={m} /><span>{m}</span><span class="count">{n}</span></label>
+          ))}
+        </fieldset>
+      )}
+
+      {sizes.length > 0 && (
+        <fieldset>
+          <legend>Розмір</legend>
+          <div class="size-chips">
+            {sizes.map((s) => <button type="button" class="chip" data-size={s} aria-pressed="false">{s}</button>)}
+          </div>
+          <a href="/rozmirna-sitka/" style="display:inline-block;margin-top:12px;font-size:13px;color:var(--gold)">Розмірна сітка</a>
+        </fieldset>
+      )}
+
+      {minPrice !== maxPrice && (
+        <fieldset>
+          <legend>Ціна, ₴</legend>
+          <div class="price-range">
+            <label style="flex:1"><span class="sr-only">Ціна від</span><input class="field" type="number" inputmode="numeric" name="min" placeholder={String(minPrice)} min={minPrice} max={maxPrice} /></label>
+            <span aria-hidden="true" class="muted">—</span>
+            <label style="flex:1"><span class="sr-only">Ціна до</span><input class="field" type="number" inputmode="numeric" name="max" placeholder={String(maxPrice)} min={minPrice} max={maxPrice} /></label>
+          </div>
+        </fieldset>
+      )}
+
+      <button type="button" class="reset" data-filters-reset>Скинути фільтри</button>
+      <button type="button" class="btn btn--gold filters__close" data-filters-close style="width:100%">Показати товари</button>
+    </aside>
+
+    <div class="catalog__main">
+      <div class="toolbar">
+        <button type="button" class="filters-toggle" aria-controls="filters" aria-expanded="false">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+          Фільтри
+        </button>
+        <span data-count aria-live="polite">{plural(items.length, 'товар', 'товари', 'товарів')}</span>
+        <label>Сортувати
+          <select name="sort">
+            <option value="order">За популярністю</option>
+            <option value="price-asc">Спочатку дешевші</option>
+            <option value="price-desc">Спочатку дорожчі</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid" data-grid>
+        {items.map((p, i) => <ProductCard product={p} headingLevel="h2" eager={i < 4} />)}
+      </div>
+      <p class="empty" data-empty hidden>За цими фільтрами нічого не знайшлося. <button type="button" class="reset" data-filters-reset>Скинути фільтри</button></p>
+
+      <section class="seo-text">
+        <h2 class="display">{cat.seoHeading}</h2>
+        {cat.seoText.map((t) => <p>{t}</p>)}
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.catalog');
+  if (root) {
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.product-card')];
+    const countEl = root.querySelector<HTMLElement>('[data-count]')!;
+    const emptyEl = root.querySelector<HTMLElement>('[data-empty]')!;
+    const panel = root.querySelector<HTMLElement>('#filters')!;
+    const toggle = root.querySelector<HTMLButtonElement>('.filters-toggle')!;
+    const sortSel = root.querySelector<HTMLSelectElement>('select[name="sort"]')!;
+    const minIn = root.querySelector<HTMLInputElement>('input[name="min"]');
+    const maxIn = root.querySelector<HTMLInputElement>('input[name="max"]');
+
+    const word = (n: number) => {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return `${n} товар`;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} товари`;
+      return `${n} товарів`;
+    };
+    const checked = (name: string) =>
+      [...root.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((i) => i.value);
+    const pressedSizes = () =>
+      [...root.querySelectorAll<HTMLButtonElement>('.chip[aria-pressed="true"]')].map((b) => b.dataset.size!);
+
+    function apply() {
+      const colors = checked('color');
+      const materials = checked('material');
+      const sizes = pressedSizes();
+      const min = Number(minIn?.value) || 0;
+      const max = Number(maxIn?.value) || Infinity;
+      let shown = 0;
+      for (const card of cards) {
+        const cardColors = (card.dataset.colors ?? '').split('|');
+        const cardSizes = (card.dataset.sizes ?? '').split('|');
+        const price = Number(card.dataset.price);
+        const ok =
+          (!colors.length || colors.some((c) => cardColors.includes(c))) &&
+          (!materials.length || materials.includes(card.dataset.material ?? '')) &&
+          (!sizes.length || sizes.some((s) => cardSizes.includes(s))) &&
+          price >= min && price <= max;
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      countEl.textContent = word(shown);
+      emptyEl.hidden = shown > 0;
+    }
+
+    function sort() {
+      const v = sortSel.value;
+      const key = (c: HTMLElement) => (v === 'order' ? Number(c.dataset.order) : Number(c.dataset.price));
+      const sorted = [...cards].sort((a, b) => (v === 'price-desc' ? key(b) - key(a) : key(a) - key(b)));
+      sorted.forEach((c) => grid.appendChild(c));
+    }
+
+    root.addEventListener('change', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === sortSel) sort();
+      else apply();
+    });
+    minIn?.addEventListener('input', apply);
+    maxIn?.addEventListener('input', apply);
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((chip) =>
+      chip.addEventListener('click', () => {
+        chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
+        apply();
+      }),
+    );
+    root.querySelectorAll('[data-filters-reset]').forEach((b) =>
+      b.addEventListener('click', () => {
+        root.querySelectorAll<HTMLInputElement>('.filters input[type="checkbox"]').forEach((i) => (i.checked = false));
+        root.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        if (minIn) minIn.value = '';
+        if (maxIn) maxIn.value = '';
+        apply();
+      }),
+    );
+    const setOpen = (open: boolean) => {
+      panel.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => setOpen(true));
+    root.querySelectorAll('[data-filters-close]').forEach((b) => b.addEventListener('click', () => setOpen(false)));
+  }
+</script>

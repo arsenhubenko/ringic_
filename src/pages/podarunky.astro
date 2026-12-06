@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import packaging from '../assets/upakovka.jpg';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getProducts } from '../lib/products';
+import { breadcrumbLd } from '../lib/seo';
+
+const all = await getProducts();
+const byPrice = (a: { data: { price: number } }, b: { data: { price: number } }) => a.data.price - b.data.price;
+
+// Хлопцю: неспарені прикраси «для чоловіків», спершу ті, що лише для чоловіків.
+const forHim = all
+  .filter((p) => p.data.audience.includes('Чоловікам') && !p.data.pair)
+  .sort((a, b) => a.data.audience.length - b.data.audience.length || a.data.order - b.data.order)
+  .slice(0, 4);
+// Дівчині: неспарені прикраси «для жінок».
+const forHer = all.filter((p) => p.data.audience.includes('Жінкам') && !p.data.pair).slice(0, 4);
+// Для пари: усі парні прикраси.
+const forTwo = all.filter((p) => p.data.pair).slice(0, 4);
+const under300 = [...all].sort(byPrice).filter((p) => p.data.price <= 300).slice(0, 4);
+
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Подарунки', path: '/podarunky/' },
+];
+const sections = [
+  { id: 'khloptsiu', title: 'Подарунок хлопцю', text: 'Чорні сталеві кільця, браслет-ланцюжок, кулони з кельтськими символами. Якщо не знаєте розмір пальця — обирайте браслет або кулон.', items: forHim, more: { href: '/cholovichi-prykrasy/', label: 'Усі чоловічі прикраси' } },
+  { id: 'divchyni', title: 'Подарунок дівчині', text: 'Тонкі кільця, кільця з римськими цифрами й браслети-ланцюжки, які пасують до щоденного образу.', items: forHer, more: { href: '/kabluchky/', label: 'Усі каблучки' } },
+  { id: 'dlia-pary', title: 'Подарунок для пари', text: 'Прикраси з двох половинок: магнітні серця, «Сонце і Місяць», «Інь-ян». Одна — вам, друга — коханій людині.', items: forTwo, more: { href: '/parni-prykrasy/', label: 'Усі парні прикраси' } },
+  { id: 'do-300', title: 'Подарунки до 300 гривень', text: 'Недорогі прикраси, які не соромно подарувати: сталь не темніє й довго виглядає як нова.', items: under300, more: { href: '/kabluchky/', label: 'До каталогу' } },
+];
+---
+<Base
+  title="Подарунок хлопцю, дівчині чи парі — ідеї прикрас | ringic"
+  description="Що подарувати хлопцю, дівчині чи парі: сталеві кільця, браслети, кулони й парні прикраси. Ідеї подарунків до 300 грн."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <div class="container page-head">
+    <h1 class="display h1">Ідеї подарунків</h1>
+    <p>Прикраса — подарунок, який носитимуть щодня. Ми зібрали добірки для різних людей і бюджетів.</p>
+    <nav class="quick-links" aria-label="Розділи сторінки">
+      {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    </nav>
+  </div>
+
+  {sections.map((s) => (
+    <section id={s.id} class="container section" style="padding-bottom:0">
+      <div class="section-head">
+        <h2 class="display h2">{s.title}</h2>
+        <a href={s.more.href}>{s.more.label} →</a>
+      </div>
+      <p class="muted" style="margin:-16px 0 28px;max-width:640px;line-height:1.6">{s.text}</p>
+      <div class="product-grid">
+        {s.items.map((p) => <ProductCard product={p} />)}
+      </div>
+    </section>
+  ))}
+
+  <section class="container section">
+    <div class="split" style="align-items:center;margin-bottom:64px">
+      <Image src={packaging} alt="Подарункові коробочки ringic з атласними бантами" widths={[360, 540, 720]} sizes="(max-width: 760px) 100vw, 500px" />
+      <div>
+        <h2 class="display h2">Уже в подарунковій коробочці</h2>
+        <p class="lead">Кожна прикраса їде в коробочці з атласним бантом — кільце, браслет чи кулон. Додатково пакувати не потрібно.</p>
+      </div>
+    </div>
+    <div class="seo-text" style="margin-top:0">
+      <h2 class="display">Як обрати прикрасу в подарунок</h2>
+      <p>Якщо не знаєте розмір пальця, краще дарувати браслет із регульованою довжиною або кулон. Кільце — коли розмір точно відомий: його можна непомітно виміряти за кільцем, яке людина вже носить, і звірити з <a href="/rozmirna-sitka/" style="color:var(--gold)">розмірною сіткою</a>.</p>
+      <p>Нержавіюча сталь — безпечний вибір: прикраса не темніє, не боїться води і не залишає слідів на шкірі. Якщо розмір не підійде, прикрасу можна обміняти протягом 14 днів — умови на сторінці <a href="/obmin-i-povernennia/" style="color:var(--gold)">«Обмін і повернення»</a>.</p>
+    </div>
+  </section>
+</Base>

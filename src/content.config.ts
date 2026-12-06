@@ -1,0 +1,80 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+// Товари: один файл .md = один товар.
+// Назва файлу = адреса сторінки: kulon-smailyk.md -> /kulony/kulon-smailyk/ (категорія + назва файлу)
+const products = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/products' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      // Заголовок вкладки й сніпета в Google. Якщо не вказано, береться name + категорія.
+      seoTitle: z.string().optional(),
+      // Опис для сніпета в Google, 120–160 символів.
+      description: z.string().max(170),
+      category: z.enum(['rings', 'bracelets', 'pendants']),
+      pair: z.boolean().default(false),
+      price: z.number().int().positive(),
+      material: z.string(),
+      // Розміри кілець 8–11. Для браслетів і кулонів не вказуються.
+      sizes: z.array(z.number().int()).optional(),
+      // Текстова примітка про розмір: «регульований», «на резинці».
+      sizeNote: z.string().optional(),
+      // Кольори для фільтра в каталозі.
+      filterColors: z.array(z.enum(['Чорний', 'Золотистий', 'Сріблястий', 'Синій', 'Білий'])),
+      // Варіанти: кожен колір зі своїм фото. Перший показується за замовчуванням.
+      variants: z
+        .array(
+          z.object({
+            color: z.string(),
+            swatch: z.string(), // колір кружечка, наприклад #c9a35c
+            image: image(),
+            alt: z.string(),
+          }),
+        )
+        .min(1),
+      // Додаткові фото, що не прив'язані до кольору.
+      gallery: z.array(z.object({ image: image(), alt: z.string() })).default([]),
+      specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      // Кому підходить: для сторінок «Чоловічі прикраси» і «Подарунки».
+      audience: z.array(z.enum(['Чоловікам', 'Жінкам'])).default(['Чоловікам', 'Жінкам']),
+      inStock: z.boolean().default(true),
+      featured: z.boolean().default(false),
+      // Порядок у каталозі: менше число = вище.
+      order: z.number().default(100),
+    }),
+});
+
+// Статті блогу: один файл .md = одна стаття.
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string().optional(),
+    description: z.string().max(170),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tag: z.string(),
+    // Адреси товарів, які варто показати під статтею.
+    relatedProducts: z.array(z.string()).default([]),
+  }),
+});
+
+// Відгуки: один файл .md = один відгук. Текст відгуку — під рисками, дослівно.
+const reviews = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/reviews' }),
+  schema: z.object({
+    author: z.string(), // ім'я або підпис, як дозволив покупець
+    city: z.string().optional(),
+    date: z.coerce.date(), // коли покупець написав відгук
+    // Адреса товару (назва файлу без .md). Без неї відгук — про магазин загалом.
+    product: z.string().optional(),
+    // Оцінка 1–5 — ЛИШЕ якщо її поставив сам покупець. Інакше рядок не пишемо.
+    rating: z.number().int().min(1).max(5).optional(),
+    source: z.string().default('Instagram'),
+    // true = приклад-чернетка: видно лише в `npm run dev`, на справжній сайт не потрапляє.
+    placeholder: z.boolean().default(false),
+  }),
+});
+
+export const collections = { products, blog, reviews };

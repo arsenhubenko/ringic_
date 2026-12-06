@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import packaging from '../assets/upakovka.jpg';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { absoluteUrl, breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+import { SHIPPING, ORG_ID, shippingServiceLd } from '../data/policies';
+
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Оплата й доставка', path: '/oplata-i-dostavka/' },
+];
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': absoluteUrl('/', Astro.site) + ORG_ID,
+  name: SITE.name,
+  url: absoluteUrl('/', Astro.site),
+  hasShippingService: shippingServiceLd(),
+};
+---
+<Base
+  title="Оплата й доставка по Україні — Нова пошта | ringic"
+  description={`Оплата карткою Visa/Mastercard або післяплатою. Доставка Новою поштою за 1–3 робочі дні, від ${SHIPPING.freeFrom} грн — безкоштовно.`}
+  jsonLd={[breadcrumbLd(crumbs, Astro.site), orgLd]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <article class="container section" style="padding-top:28px">
+    <h1 class="display h1">Оплата й доставка</h1>
+
+    <div class="prose" style="margin-top:8px">
+      <h2>Як оплатити</h2>
+      <ul>
+        <li><strong>Карткою Visa або Mastercard</strong> на сайті. Платіж проходить через захищений платіжний сервіс із технологією 3-D Secure: банк додатково підтверджує оплату, наприклад кодом з SMS.</li>
+        <li><strong>Післяплатою</strong> — оплата при отриманні у відділенні Нової пошти. Комісію за грошовий переказ сплачує отримувач.</li>
+      </ul>
+
+      <h2>Як доставляємо</h2>
+      <p>Відправляємо по всій Україні <strong>Новою поштою</strong>: у відділення або кур'єром на вашу адресу.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Сума замовлення</th><th scope="col">Вартість доставки</th></tr></thead>
+          <tbody>
+            <tr><td>від {SHIPPING.freeFrom} грн</td><td>безкоштовно</td></tr>
+            <tr><td>до {SHIPPING.freeFrom} грн</td><td>за тарифами Нової пошти, оплачує отримувач</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Доставка займає <strong>{SHIPPING.transitDays.min}–{SHIPPING.transitDays.max} робочі дні</strong> після того, як ми підтвердимо замовлення.</p>
+      <p>Якщо обираєте післяплату, комісію за грошовий переказ сплачує отримувач — незалежно від суми замовлення.</p>
+
+      <h2 id="upakovka">Упаковка</h2>
+      <p>Кожну прикрасу — кільце, браслет чи кулон — ми кладемо в подарункову коробочку з атласним бантом. Тож замовлення можна одразу дарувати, без додаткової упаковки.</p>
+      <Image src={packaging} alt="Подарункові коробочки ringic з атласними бантами різних кольорів" widths={[360, 540, 720]} sizes="(max-width: 760px) 100vw, 560px" style="margin-top:20px;max-width:560px;width:100%" />
+
+      <h2>Не знайшли зручного варіанта?</h2>
+      <p><a href={SITE.instagram} rel="noopener" target="_blank">Напишіть нам в Instagram</a> — підберемо спосіб оплати чи доставки, який підійде саме вам.</p>
+      <p>Умови обміну й повернення — на <a href="/obmin-i-povernennia/">окремій сторінці</a>.</p>
+    </div>
+  </article>
+</Base>

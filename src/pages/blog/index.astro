@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../../lib/seo';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Блог', path: '/blog/' },
+];
+---
+<Base
+  title="Блог ringic — догляд за прикрасами, розміри, ідеї подарунків"
+  description="Корисне про сталеві прикраси: як визначити розмір кільця, чи темніє нержавіюча сталь, що подарувати парі."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <div class="container page-head">
+    <h1 class="display h1">Блог</h1>
+    <p>Корисне про прикраси зі сталі та каменю: розміри, догляд, значення символів.</p>
+  </div>
+  <section class="container section" style="padding-top:40px">
+    <div class="post-grid">
+      <a href="/rozmirna-sitka/" class="post-card">
+        <span class="post-card__tag">Гайд</span>
+        <h2 class="post-card__title">Як визначити розмір кільця</h2>
+        <p class="post-card__text">Два способи заміру вдома і таблиця розмірів у міліметрах.</p>
+      </a>
+      {posts.map((post) => (
+        <a href={`/blog/${post.id}/`} class="post-card">
+          <span class="post-card__tag">{post.data.tag}</span>
+          <h2 class="post-card__title">{post.data.title}</h2>
+          <p class="post-card__text">{post.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

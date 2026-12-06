@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import { getReviews } from '../lib/reviews';
+import { breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+
+const reviews = await getReviews();
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Відгуки', path: '/vidguky/' },
+];
+---
+<Base
+  title="Відгуки покупців ringic"
+  description="Відгуки покупців про кільця, браслети й кулони ringic — дослівно, з Instagram."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
+  noindex={reviews.length === 0}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <div class="container page-head">
+    <h1 class="display h1">Відгуки</h1>
+    <p>Що писали покупці в Instagram. Публікуємо дослівно і лише з дозволу авторів.</p>
+  </div>
+  <section class="container section" style="padding-top:40px">
+    {reviews.length > 0 ? (
+      <div class="review-grid">
+        {reviews.map((r) => <ReviewCard review={r} />)}
+      </div>
+    ) : (
+      <p class="muted">Відгуки скоро з'являться. А поки їх можна почитати в нашому <a href={SITE.instagram} rel="noopener" target="_blank" style="color:var(--gold)">Instagram</a>.</p>
+    )}
+  </section>
+</Base>

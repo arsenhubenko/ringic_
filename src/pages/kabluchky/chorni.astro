@@ -1,0 +1,14 @@
+---
+import CatalogView from '../../components/CatalogView.astro';
+import { CATEGORIES, LANDINGS } from '../../data/site';
+import { getProducts } from '../../lib/products';
+
+const info = LANDINGS.blackRings;
+const items = (await getProducts()).filter((p) => p.data.category === 'rings' && p.data.filterColors.includes('Чорний'));
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: CATEGORIES.rings.h1, path: CATEGORIES.rings.path },
+  { name: info.h1, path: info.path },
+];
+---
+<CatalogView info={info} items={items} crumbs={crumbs} active="rings" />

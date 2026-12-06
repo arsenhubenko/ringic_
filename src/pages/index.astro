@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import { getReviews } from '../lib/reviews';
+import { CATEGORIES, MENU, SITE } from '../data/site';
+import { getProducts, inCategory } from '../lib/products';
+import { absoluteUrl, plural } from '../lib/seo';
+import { ORG_ID } from '../data/policies';
+
+const products = await getProducts();
+const featured = products.filter((p) => p.data.featured).slice(0, 4);
+const byId = (id: string) => products.find((p) => p.id === id)!;
+
+const hero = byId('kulon-keltskyi-vuzol').data.variants[0];
+const catCover = {
+  rings: byId('kiltse-spiner-z-lantsiuzhkom').data.variants[1],
+  bracelets: byId('braslet-lantsiuzhok-pantsyrnyi').data.variants[0],
+  pendants: byId('kulon-keltskyi-vuzol').data.variants[1],
+  couples: byId('parni-braslety-z-koronamy').data.variants[0],
+};
+const pairA = byId('mahnitni-kulony-sertse-dlia-dvokh').data.variants[0];
+const pairB = byId('parni-braslety-sontse-i-misiats').data.variants[0];
+
+const reviews = (await getReviews()).slice(0, 3);
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': absoluteUrl('/', Astro.site) + ORG_ID,
+    name: SITE.name,
+    url: absoluteUrl('/', Astro.site),
+    logo: absoluteUrl('/favicon.svg', Astro.site),
+    sameAs: [SITE.instagram],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: absoluteUrl('/', Astro.site),
+    inLanguage: 'uk',
+  },
+];
+---
+<Base
+  title="ringic — каблучки, браслети й кулони зі сталі та каменю"
+  description="Кільця-антистрес, чорні сталеві каблучки, браслети й кулони, парні прикраси для двох. Нержавіюча сталь, що не темніє і не боїться води."
+  image={hero.image}
+  imageAlt={hero.alt}
+  jsonLd={jsonLd}
+>
+  <section class="container hero">
+    <div class="hero__text">
+      <p class="eyebrow">{SITE.tagline}</p>
+      <h1 class="display h1-hero">Каблучки, браслети й кулони з характером</h1>
+      <p class="lead">Чорна сталь, золотисті акценти та парні прикраси для двох. Не темніють, не бояться води й щоденного носіння.</p>
+      <div class="btn-row">
+        <a href="/kabluchky/" class="btn btn--gold">Дивитися каталог</a>
+        <a href="/parni-prykrasy/" class="btn">Парні прикраси</a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <Image src={hero.image} alt={hero.alt} widths={[480, 720, 960]} sizes="(max-width: 1000px) 100vw, 600px" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="container section section--tight">
+    <h2 class="display h2" style="margin-bottom:32px">Категорії</h2>
+    <div class="cat-grid">
+      {MENU.map((key) => {
+        const cover = catCover[key];
+        const n = inCategory(products, key).length;
+        return (
+          <a href={CATEGORIES[key].path} class="cat-card">
+            <Image src={cover.image} alt={cover.alt} widths={[320, 480, 640]} sizes="(max-width: 760px) 50vw, 300px" />
+            <span class="cat-card__label">
+              <span class="cat-card__name" style="display:block">{CATEGORIES[key].menu}</span>
+              <span class="cat-card__count" style="display:block">{plural(n, 'модель', 'моделі', 'моделей')}</span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="container section section--tight">
+    <div class="section-head">
+      <h2 class="display h2">Каблучки</h2>
+      <a href="/kabluchky/">Усі каблучки →</a>
+    </div>
+    <div class="product-grid">
+      {featured.map((p) => <ProductCard product={p} />)}
+    </div>
+  </section>
+
+  <section class="surface">
+    <div class="container section split">
+      <div class="duo">
+        <Image src={pairA.image} alt={pairA.alt} widths={[320, 480, 640]} sizes="(max-width: 760px) 50vw, 300px" />
+        <Image src={pairB.image} alt={pairB.alt} widths={[320, 480, 640]} sizes="(max-width: 760px) 50vw, 300px" />
+      </div>
+      <div>
+        <p class="eyebrow">Для двох</p>
+        <h2 class="display h2-big">Парні прикраси</h2>
+        <p class="lead">Магнітні кулони, що з'єднуються в серце, браслети «Сонце і Місяць», «Інь-ян» і корони. Одна прикраса на двох — подарунок, який легко зрозуміти.</p>
+        <div class="btn-row"><a href="/parni-prykrasy/" class="btn btn--outline-gold">Дивитися парні прикраси</a></div>
+      </div>
+    </div>
+  </section>
+
+  {reviews.length > 0 && (
+    <section class="container section" style="padding-bottom:0">
+      <div class="section-head">
+        <h2 class="display h2">Відгуки</h2>
+        <a href="/vidguky/">Усі відгуки →</a>
+      </div>
+      <div class="review-grid">
+        {reviews.map((r) => <ReviewCard review={r} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="container section">
+    <h2 class="display h2" style="margin-bottom:32px">Корисне</h2>
+    <div class="post-grid">
+      <a href="/rozmirna-sitka/" class="post-card">
+        <span class="post-card__tag">Гайд</span>
+        <h3 class="post-card__title">Як визначити розмір кільця</h3>
+        <p class="post-card__text">Два способи заміру вдома і таблиця розмірів у міліметрах.</p>
+      </a>
+      {posts.map((post) => (
+        <a href={`/blog/${post.id}/`} class="post-card">
+          <span class="post-card__tag">{post.data.tag}</span>
+          <h3 class="post-card__title">{post.data.title}</h3>
+          <p class="post-card__text">{post.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

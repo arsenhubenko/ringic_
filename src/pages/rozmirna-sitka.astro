@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SizeTable from '../components/SizeTable.astro';
+import { absoluteUrl, breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Розмірна сітка', path: '/rozmirna-sitka/' },
+];
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Як визначити розмір кільця: таблиця розмірів у міліметрах',
+  datePublished: '2026-12-04',
+  dateModified: '2026-12-04',
+  inLanguage: 'uk',
+  mainEntityOfPage: absoluteUrl('/rozmirna-sitka/', Astro.site),
+  author: { '@type': 'Organization', name: SITE.name },
+};
+---
+<Base
+  title="Як визначити розмір кільця: таблиця розмірів у мм | ringic"
+  description="Розмірна сітка кілець: діаметр і охоплення пальця в міліметрах для розмірів 8–11. Два способи виміряти розмір кільця вдома."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site), articleLd]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <article class="container section" style="padding-top:28px">
+    <p class="eyebrow">Гайд</p>
+    <h1 class="display h1" style="max-width:820px">Як визначити розмір кільця</h1>
+    <div class="prose" style="margin-top:24px">
+      <p>Розмір кільця — це його внутрішній діаметр у міліметрах. Наші кільця позначені розмірами від 8 до 11: у таблиці нижче видно, якому діаметру й охопленню пальця відповідає кожен.</p>
+
+      <h2>Таблиця розмірів</h2>
+      <SizeTable />
+
+      <h2>Спосіб 1: виміряти палець ниткою</h2>
+      <ol>
+        <li>Візьміть нитку або вузьку смужку паперу.</li>
+        <li>Оберніть її навколо основи пальця, на якому носитимете кільце. Не затягуйте — нитка має лежати щільно, але вільно.</li>
+        <li>Позначте ручкою місце, де кінці перетинаються.</li>
+        <li>Розгорніть і виміряйте довжину лінійкою в міліметрах. Це охоплення пальця.</li>
+        <li>Знайдіть це число в колонці «Охоплення пальця» таблиці.</li>
+      </ol>
+
+      <h2>Спосіб 2: виміряти кільце, яке вже підходить</h2>
+      <ol>
+        <li>Візьміть кільце, яке добре сидить на потрібному пальці.</li>
+        <li>Покладіть його на лінійку і виміряйте внутрішній діаметр — відстань між внутрішніми краями обідка, без товщини металу.</li>
+        <li>Знайдіть це число в колонці «Діаметр кільця».</li>
+      </ol>
+
+      <h2>Поради</h2>
+      <ul>
+        <li><strong>Міряйте ввечері.</strong> Вранці й у холод пальці тонші, після спорту чи в спеку — товщі.</li>
+        <li><strong>Широке кільце сидить щільніше.</strong> Для кілець-спінерів і широких кілець, якщо сумніваєтесь, беріть розмір більший.</li>
+        <li><strong>Вольфрамові кільця не підганяються.</strong> Їх неможливо розтягнути, тому розмір має бути точним.</li>
+        <li><strong>Між двома розмірами</strong> — обирайте більший: кільце, що трохи вільне, зручніше за тісне.</li>
+      </ul>
+
+      <p>Готові обрати? Подивіться <a href="/kabluchky/">усі каблучки</a>.</p>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import type { Review } from '../lib/reviews';
+import { reviewDate } from '../lib/reviews';
+import { getProducts, productUrl } from '../lib/products';
+
+interface Props {
+  review: Review;
+  showProduct?: boolean; // на картці товару назву товару не дублюємо
+}
+const { review, showProduct = true } = Astro.props;
+const r = review.data;
+const { Content } = await render(review);
+const product = showProduct && r.product ? (await getProducts()).find((p) => p.id === r.product) : undefined;
+---
+<figure class="review">
+  {r.placeholder && <span class="review__draft">Приклад — замінити на справжній відгук</span>}
+  {r.rating !== undefined && (
+    <div class="review__stars" role="img" aria-label={`Оцінка ${r.rating} з 5`}>
+      {'★'.repeat(r.rating)}<span class="review__stars-off">{'★'.repeat(5 - r.rating)}</span>
+    </div>
+  )}
+  <blockquote class="review__text"><Content /></blockquote>
+  <figcaption class="review__meta">
+    <strong>{r.author}</strong>{r.city && <span>, {r.city}</span>} · {reviewDate(r.date)} · {r.source}
+    {product && <><br /><a href={productUrl(product)}>{product.data.name}</a></>}
+  </figcaption>
+</figure>

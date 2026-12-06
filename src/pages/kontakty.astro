@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { absoluteUrl, breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+import { ORG_ID } from '../data/policies';
+
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Контакти', path: '/kontakty/' },
+];
+const contactLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Контакти ringic',
+  url: absoluteUrl('/kontakty/', Astro.site),
+  mainEntity: {
+    '@type': 'Organization',
+    '@id': absoluteUrl('/', Astro.site) + ORG_ID,
+    name: SITE.name,
+    url: absoluteUrl('/', Astro.site),
+    sameAs: [SITE.instagram],
+    ...(SITE.email ? { email: SITE.email, contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: SITE.email, availableLanguage: ['uk'] } } : {}),
+  },
+};
+---
+<Base
+  title="Контакти | ringic"
+  description="Як зв'язатися з магазином прикрас ringic: пишіть нам в Instagram."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site), contactLd]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <article class="container section" style="padding-top:28px">
+    <h1 class="display h1">Контакти</h1>
+    <div class="prose" style="margin-top:24px">
+      <p>Найшвидше нас можна знайти в Instagram — там ми відповідаємо на питання про прикраси, розміри, доставку й обмін.</p>
+    </div>
+    <div class="btn-row" style="margin-top:28px">
+      <a href={SITE.instagram} class="btn btn--gold" rel="noopener" target="_blank">Написати в Instagram {SITE.instagramHandle}</a>
+      {SITE.email && <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>}
+    </div>
+    <div class="prose" style="margin-top:40px">
+      <p>Можливо, відповідь уже є на одній зі сторінок:</p>
+      <ul>
+        <li><a href="/oplata-i-dostavka/">Оплата й доставка</a></li>
+        <li><a href="/obmin-i-povernennia/">Обмін і повернення</a></li>
+        <li><a href="/rozmirna-sitka/">Розмірна сітка</a></li>
+        <li><a href="/pytannia-ta-vidpovidi/">Питання та відповіді</a></li>
+      </ul>
+    </div>
+  </article>
+</Base>

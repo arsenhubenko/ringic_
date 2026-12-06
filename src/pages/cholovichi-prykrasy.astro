@@ -1,0 +1,14 @@
+---
+import CatalogView from '../components/CatalogView.astro';
+import { LANDINGS } from '../data/site';
+import { getProducts } from '../lib/products';
+
+const info = LANDINGS.men;
+// Прикраси для чоловіків, крім парних: парні живуть на окремій сторінці.
+const items = (await getProducts()).filter((p) => p.data.audience.includes('Чоловікам') && !p.data.pair);
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: info.h1, path: info.path },
+];
+---
+<CatalogView info={info} items={items} crumbs={crumbs} />

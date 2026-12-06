@@ -1,0 +1,48 @@
+---
+import { CATEGORIES, MENU, type CategoryKey } from '../data/site';
+
+interface Props {
+  active?: CategoryKey;
+}
+const { active } = Astro.props;
+const path = Astro.url.pathname;
+const items = [
+  ...MENU.map((key) => ({ href: CATEGORIES[key].path, label: CATEGORIES[key].menu, on: active === key || path.startsWith(CATEGORIES[key].path) })),
+  { href: '/blog/', label: 'Блог', on: path.startsWith('/blog/') },
+];
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <button class="icon-btn menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+    <a href="/" class="logo" aria-label="ringic — на головну">ringic</a>
+    <nav class="main-nav" aria-label="Головне меню">
+      {items.map((i) => <a href={i.href} class={i.on ? 'is-active' : undefined} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <span class="icon-btn" aria-hidden="true" title="Кошик недоступний">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>
+      </span>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Мобільне меню">
+    <ul>
+      {items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+      <li><a href="/podarunky/">Ідеї подарунків</a></li>
+      <li><a href="/rozmirna-sitka/">Розмірна сітка</a></li>
+      <li><a href="/vidguky/">Відгуки</a></li>
+      <li><a href="/kontakty/">Контакти</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+</script>

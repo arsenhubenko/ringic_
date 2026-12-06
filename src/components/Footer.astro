@@ -1,0 +1,35 @@
+---
+import { SITE, CATEGORIES, MENU, LANDINGS } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <a href="/" class="logo">ringic</a>
+      <p style="margin:10px 0 0">{SITE.tagline}</p>
+      <p style="margin:16px 0 0"><a href={SITE.instagram} rel="noopener" target="_blank">Instagram · {SITE.instagramHandle}</a></p>
+    </div>
+    <nav aria-label="Каталог">
+      <ul>
+        {MENU.map((key) => <li><a href={CATEGORIES[key].path}>{CATEGORIES[key].h1}</a></li>)}
+        <li><a href={LANDINGS.blackRings.path}>{LANDINGS.blackRings.h1}</a></li>
+        <li><a href={LANDINGS.men.path}>{LANDINGS.men.h1}</a></li>
+        <li><a href="/podarunky/">Ідеї подарунків</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інформація">
+      <ul>
+        <li><a href="/pro-nas/">Про нас</a></li>
+        <li><a href="/vidguky/">Відгуки</a></li>
+        <li><a href="/kontakty/">Контакти</a></li>
+        <li><a href="/oplata-i-dostavka/">Оплата й доставка</a></li>
+        <li><a href="/obmin-i-povernennia/">Обмін і повернення</a></li>
+        <li><a href="/rozmirna-sitka/">Розмірна сітка</a></li>
+        <li><a href="/pytannia-ta-vidpovidi/">Питання та відповіді</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><a href="/polityka-konfidentsiinosti/">Політика конфіденційності</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__note">© {year} ringic. {SITE.tagline}.</div>
+</footer>

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { absoluteUrl, breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+import { RETURNS, ORG_ID, returnPolicyLd } from '../data/policies';
+
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: 'Обмін і повернення', path: '/obmin-i-povernennia/' },
+];
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': absoluteUrl('/', Astro.site) + ORG_ID,
+  name: SITE.name,
+  url: absoluteUrl('/', Astro.site),
+  hasMerchantReturnPolicy: returnPolicyLd(absoluteUrl('/obmin-i-povernennia/', Astro.site)),
+};
+---
+<Base
+  title={`Обмін і повернення прикрас протягом ${RETURNS.days} днів | ringic`}
+  description={`Прикрасу належної якості можна обміняти або повернути протягом ${RETURNS.days} днів з моменту отримання. Умови, винятки й порядок повернення.`}
+  jsonLd={[breadcrumbLd(crumbs, Astro.site), orgLd]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <article class="container section" style="padding-top:28px">
+    <h1 class="display h1">Обмін і повернення</h1>
+
+    <div class="prose" style="margin-top:8px">
+      <p>Буває, що кільце не сіло за розміром або прикраса виглядає наживо не так, як ви уявляли. Відповідно до <a href={RETURNS.lawUrl} rel="noopener" target="_blank">статті 9 Закону України «Про захист прав споживачів»</a>, ви можете обміняти або повернути товар належної якості протягом <strong>{RETURNS.days} днів</strong> з дня покупки чи отримання посилки.</p>
+
+      <h2>Коли обмін або повернення можливі</h2>
+      <ul>
+        <li>Прикрасу не носили: на ній немає подряпин, слідів і пошкоджень.</li>
+        <li>Збережено бірки й оригінальне пакування.</li>
+        <li>Є підтвердження покупки — чек або номер замовлення.</li>
+        <li>З дня покупки минуло не більше {RETURNS.days} днів.</li>
+      </ul>
+
+      <h2>Коли ми не зможемо прийняти прикрасу</h2>
+      <ul>
+        <li>Минуло понад {RETURNS.days} днів з дня покупки.</li>
+        <li>Немає підтвердження покупки.</li>
+        <li>Прикраса пошкоджена або має сліди носіння. Виняток — заводський брак.</li>
+      </ul>
+
+      <h2>Як повернути або обміняти</h2>
+      <ol>
+        <li><a href={SITE.instagram} rel="noopener" target="_blank">Напишіть нам в Instagram</a>: що саме хочете повернути чи обміняти і чому. Домовимося про зручний спосіб.</li>
+        <li>Надішліть прикрасу Новою поштою. Доставку при обміні чи поверненні оплачує покупець, крім випадків заводського браку.</li>
+        <li>Після отримання посилки ми перевіряємо стан прикраси і протягом 3 робочих днів обмінюємо її або повертаємо гроші.</li>
+      </ol>
+
+      <h2>Якщо прикраса має брак</h2>
+      <p>Якщо прикраса втратила вигляд або властивості з нашої вини, ми обміняємо її на таку саму. Якщо такої вже немає, ви можете обрати іншу прикрасу на ту саму суму або отримати гроші назад. Доставку в цьому випадку оплачуємо ми.</p>
+
+      <p>Не знайшли відповіді? Подивіться <a href="/pytannia-ta-vidpovidi/">питання та відповіді</a> або <a href={SITE.instagram} rel="noopener" target="_blank">напишіть нам</a> — разом знайдемо рішення.</p>
+    </div>
+  </article>
+</Base>

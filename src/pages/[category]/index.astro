@@ -1,0 +1,18 @@
+---
+import CatalogView from '../../components/CatalogView.astro';
+import { CATEGORIES, MENU, type CategoryKey } from '../../data/site';
+import { getProducts, inCategory, categorySlug } from '../../lib/products';
+
+export async function getStaticPaths() {
+  return MENU.map((key) => ({ params: { category: categorySlug(key) }, props: { key } }));
+}
+
+const { key } = Astro.props as { key: CategoryKey };
+const cat = CATEGORIES[key];
+const items = inCategory(await getProducts(), key);
+const crumbs = [
+  { name: 'Головна', path: '/' },
+  { name: cat.h1, path: cat.path },
+];
+---
+<CatalogView info={cat} items={items} crumbs={crumbs} active={key} />

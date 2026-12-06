@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatPrice, plural } from '../lib/seo';
+import { productUrl } from '../lib/products';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  headingLevel?: 'h2' | 'h3';
+  eager?: boolean;
+}
+const { product, headingLevel = 'h3', eager = false } = Astro.props;
+const p = product.data;
+const url = productUrl(product);
+const first = p.variants[0];
+const tag = p.variants.length > 1 ? plural(p.variants.length, 'колір', 'кольори', 'кольорів') : p.pair ? 'Для двох' : '';
+const Heading = headingLevel;
+---
+<article
+  class="product-card"
+  data-price={p.price}
+  data-colors={p.filterColors.join('|')}
+  data-material={p.material}
+  data-sizes={(p.sizes ?? []).join('|')}
+  data-order={p.order}
+>
+  <a href={url} class="product-card__media" tabindex="-1" aria-hidden="true">
+    <Image
+      src={first.image}
+      alt={first.alt}
+      widths={[320, 480, 640]}
+      sizes="(max-width: 760px) 50vw, 300px"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+    {tag && <span class="product-card__tag">{tag}</span>}
+  </a>
+  <Heading class="product-card__name"><a href={url}>{p.name}</a></Heading>
+  <div class="product-card__row">
+    <span class="price">{formatPrice(p.price)}</span>
+    <span class="stock">{p.inStock ? 'В наявності' : 'Немає в наявності'}</span>
+  </div>
+</article>
