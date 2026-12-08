@@ -15,7 +15,13 @@ const products = defineCollection({
       category: z.enum(['rings', 'bracelets', 'pendants']),
       pair: z.boolean().default(false),
       price: z.number().int().positive(),
+      // Повний склад: показується в характеристиках і в розмітці.
       material: z.string(),
+      // Коротка група матеріалу для фільтра в каталозі.
+      filterMaterial: z.enum(['Нержавіюча сталь', 'Титанова сталь', 'Карбід вольфраму', 'Натуральний камінь', 'Шнур і намистини', 'Сплав']),
+      // Артикул-база: R — каблучки, B — браслети, P — кулони + номер з 2 знаків (R04).
+      // Номер закріплений за товаром назавжди; номери видалених товарів не перевикористовуються.
+      sku: z.string().regex(/^[RBP]\d{2}$/),
       // Розміри кілець 8–11. Для браслетів і кулонів не вказуються.
       sizes: z.array(z.number().int()).optional(),
       // Текстова примітка про розмір: «регульований», «на резинці».
@@ -27,6 +33,8 @@ const products = defineCollection({
         .array(
           z.object({
             color: z.string(),
+            // Артикул варіанта: база + коди кольорів (R04-BKBL).
+            sku: z.string().regex(/^[RBP]\d{2}-(?:BK|GD|SL|BL|WH|GR)+$/),
             swatch: z.string(), // колір кружечка, наприклад #c9a35c
             image: image(),
             alt: z.string(),
@@ -42,6 +50,10 @@ const products = defineCollection({
       featured: z.boolean().default(false),
       // Порядок у каталозі: менше число = вище.
       order: z.number().default(100),
+    })
+    .refine((d) => d.variants.every((v) => v.sku.startsWith(`${d.sku}-`)), {
+      message: 'Артикул кожного варіанта має починатися з артикула товару: R04 -> R04-BKBL',
+      path: ['variants'],
     }),
 });
 

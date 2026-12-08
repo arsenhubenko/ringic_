@@ -6,10 +6,13 @@ category: rings
 pair: false
 price: 299
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "R07"
 sizes: [8, 9, 10, 11]
 filterColors: ["Чорний", "Золотистий"]
 variants:
   - color: "Чорний із золотистим"
+    sku: "R07-BKGD"
     swatch: "#c9a35c"
     image: ./images/drakon.jpg
     alt: "Чорне сталеве кільце із золотистим драконом"

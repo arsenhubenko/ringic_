@@ -6,9 +6,12 @@ category: bracelets
 pair: true
 price: 329
 material: "Нержавіюча сталь, магнітні половинки серця"
+filterMaterial: "Нержавіюча сталь"
+sku: "B03"
 filterColors: ["Сріблястий"]
 variants:
   - color: "Сріблястий"
+    sku: "B03-SL"
     swatch: "#c0c3c7"
     image: ./images/braslety-sontse-misiats.jpg
     alt: "Сталеві парні браслети з підвісками сонце і місяць і магнітним серцем"

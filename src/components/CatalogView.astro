@@ -22,7 +22,7 @@ const count = (values: string[]) => {
   return [...map.entries()].sort((a, b) => b[1] - a[1]);
 };
 const colors = count(items.flatMap((p) => p.data.filterColors));
-const materials = count(items.map((p) => p.data.material));
+const materials = count(items.map((p) => p.data.filterMaterial));
 const sizes = [...new Set(items.flatMap((p) => p.data.sizes ?? []))].sort((a, b) => a - b);
 const prices = items.map((p) => p.data.price);
 const minPrice = Math.min(...prices);

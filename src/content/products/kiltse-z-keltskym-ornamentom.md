@@ -6,10 +6,13 @@ category: rings
 pair: false
 price: 299
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "R06"
 sizes: [8, 9, 10, 11]
 filterColors: ["Чорний", "Золотистий"]
 variants:
   - color: "Чорний із золотистим"
+    sku: "R06-BKGD"
     swatch: "#c9a35c"
     image: ./images/keltskyi-ornament.jpg
     alt: "Два чорні кільця із золотистим кельтським орнаментом"

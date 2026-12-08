@@ -1,18 +1,22 @@
 ---
 name: "Кулон «Кельтський вузол»"
-seoTitle: "Кулон «Кельтський вузол» (трикветр) зі сталі — сріблястий, чорний | ringic"
+seoTitle: "Кулон «Кельтський вузол» зі сталі — сріблястий і чорний | ringic"
 description: "Кулон «Кельтський вузол» (трикветр) з нержавіючої сталі на ланцюжку: сріблястий або чорний. Символ єдності й захисту."
 category: pendants
 pair: false
 price: 299
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "P04"
 filterColors: ["Сріблястий", "Чорний"]
 variants:
   - color: "Сріблястий"
+    sku: "P04-SL"
     swatch: "#c0c3c7"
     image: ./images/kulon-vuzol-sriblyastyi.jpg
     alt: "Сріблястий сталевий кулон кельтський вузол трикветр на ланцюжку"
   - color: "Чорний"
+    sku: "P04-BK"
     swatch: "#1b1b1d"
     image: ./images/kulon-vuzol-chornyi.jpg
     alt: "Чорний сталевий кулон кельтський вузол трикветр на ланцюжку"

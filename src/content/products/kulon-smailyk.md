@@ -6,9 +6,12 @@ category: pendants
 pair: false
 price: 199
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "P03"
 filterColors: ["Сріблястий"]
 variants:
   - color: "Сріблястий"
+    sku: "P03-SL"
     swatch: "#c0c3c7"
     image: ./images/kulon-smailyk.jpg
     alt: "Сріблястий кулон-смайлик на тонкому сталевому ланцюжку"

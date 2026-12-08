@@ -6,10 +6,13 @@ category: rings
 pair: false
 price: 279
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "R05"
 sizes: [8, 9, 10, 11]
 filterColors: ["Чорний"]
 variants:
   - color: "Чорний"
+    sku: "R05-BK"
     swatch: "#1b1b1d"
     image: ./images/cherep.jpg
     alt: "Чорне сталеве кільце з гравіюванням черепа"

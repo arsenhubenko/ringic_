@@ -6,9 +6,12 @@ category: pendants
 pair: true
 price: 329
 material: "Нержавіюча сталь із позолотою, емаль"
+filterMaterial: "Нержавіюча сталь"
+sku: "P02"
 filterColors: ["Золотистий", "Чорний", "Білий"]
 variants:
   - color: "Золотистий"
+    sku: "P02-GD"
     swatch: "#c9a35c"
     image: ./images/kulony-in-yan.jpg
     alt: "Парні кулони інь-ян з чорною і білою емаллю на золотистих ланцюжках"

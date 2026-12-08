@@ -6,14 +6,18 @@ category: rings
 pair: false
 price: 349
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "R02"
 sizes: [8, 9, 10, 11]
 filterColors: ["Чорний", "Золотистий", "Синій"]
 variants:
   - color: "Золотистий ланцюжок"
+    sku: "R02-GD"
     swatch: "#c9a35c"
     image: ./images/spiner-zolotyi.jpg
     alt: "Чорне кільце-спінер із золотистим ланцюжком, що обертається"
   - color: "Синій ланцюжок"
+    sku: "R02-BL"
     swatch: "#3d6fd6"
     image: ./images/spiner-synii.jpg
     alt: "Сталеве кільце-спінер із синім ланцюжком, що обертається"

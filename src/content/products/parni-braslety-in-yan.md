@@ -6,10 +6,13 @@ category: bracelets
 pair: true
 price: 249
 material: "Нейлоновий шнур, намистини, підвіска зі сплаву з емаллю"
+filterMaterial: "Шнур і намистини"
+sku: "B01"
 sizeNote: "Регульований (затяжка)"
 filterColors: ["Чорний", "Білий"]
 variants:
   - color: "Чорний + білий"
+    sku: "B01-BKWH"
     swatch: "#1b1b1d"
     image: ./images/braslety-in-yan.jpg
     alt: "Плетені парні браслети з чорною і білою половинками знака інь-ян"

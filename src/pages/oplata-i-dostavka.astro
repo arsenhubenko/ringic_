@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import packaging from '../assets/upakovka.jpg';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { absoluteUrl, breadcrumbLd } from '../lib/seo';
+import { absoluteUrl, breadcrumbLd, plural } from '../lib/seo';
 import { SITE } from '../data/site';
 import { SHIPPING, ORG_ID, shippingServiceLd } from '../data/policies';
 
@@ -43,10 +43,11 @@ const orgLd = {
           <thead><tr><th scope="col">Сума замовлення</th><th scope="col">Вартість доставки</th></tr></thead>
           <tbody>
             <tr><td>від {SHIPPING.freeFrom} грн</td><td>безкоштовно</td></tr>
-            <tr><td>до {SHIPPING.freeFrom} грн</td><td>за тарифами Нової пошти, оплачує отримувач</td></tr>
+            <tr><td>до {SHIPPING.freeFrom} грн</td><td>за тарифами Нової пошти (посилка до 2 кг по Україні — від {SHIPPING.baseRate} грн), оплачує отримувач</td></tr>
           </tbody>
         </table>
       </div>
+      <p>Відправляємо протягом <strong>{plural(SHIPPING.handlingDays.max, 'робочого дня', 'робочих днів', 'робочих днів')}</strong> після підтвердження замовлення.</p>
       <p>Доставка займає <strong>{SHIPPING.transitDays.min}–{SHIPPING.transitDays.max} робочі дні</strong> після того, як ми підтвердимо замовлення.</p>
       <p>Якщо обираєте післяплату, комісію за грошовий переказ сплачує отримувач — незалежно від суми замовлення.</p>
 

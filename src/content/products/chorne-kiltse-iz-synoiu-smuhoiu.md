@@ -6,10 +6,13 @@ category: rings
 pair: false
 price: 399
 material: "Карбід вольфраму"
+filterMaterial: "Карбід вольфраму"
+sku: "R04"
 sizes: [8, 9, 10, 11]
 filterColors: ["Чорний", "Синій"]
 variants:
   - color: "Чорний із синім"
+    sku: "R04-BKBL"
     swatch: "#3d6fd6"
     image: ./images/synia-smuha.jpg
     alt: "Матове чорне вольфрамове кільце з синьою смугою по центру"

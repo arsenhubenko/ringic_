@@ -7,7 +7,8 @@ import ProductCard from '../../components/ProductCard.astro';
 import SizeTable from '../../components/SizeTable.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
 import { getReviews, reviewsLd } from '../../lib/reviews';
-import { CATEGORIES, SITE, sizeDiameter } from '../../data/site';
+import { CATEGORIES, GOOGLE_CATEGORY, SITE, sizeDiameter } from '../../data/site';
+import { offerShippingLd, returnPolicyLd } from '../../data/policies';
 import { getProducts, categorySlug, productUrl, type Product } from '../../lib/products';
 import { absoluteUrl, breadcrumbLd, colorSlug, formatPrice } from '../../lib/seo';
 
@@ -54,7 +55,10 @@ const offer = (offerUrl: string) => ({
   price: p.price,
   availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
   itemCondition: 'https://schema.org/NewCondition',
+  shippingDetails: offerShippingLd(p.price),
+  hasMerchantReturnPolicy: returnPolicyLd(absoluteUrl('/obmin-i-povernennia/', Astro.site)),
 });
+const googleCategory = GOOGLE_CATEGORY[p.category];
 const brand = { '@type': 'Brand', name: SITE.name };
 
 // Один колір — звичайний Product. Кілька кольорів — ProductGroup з варіантами:
@@ -67,16 +71,16 @@ const productLd =
         name: p.name,
         description: p.description,
         url: absoluteUrl(url, Astro.site),
-        productGroupID: product.id,
+        productGroupID: p.sku,
         brand,
         material: p.material,
-        category: cat.h1,
+        category: googleCategory,
         variesBy: ['https://schema.org/color'],
         ...reviewData,
         hasVariant: p.variants.map((v, i) => ({
           '@type': 'Product',
           name: `${p.name} — ${v.color.toLowerCase()}`,
-          sku: `${product.id}-${colorSlug(v.color)}`,
+          sku: v.sku,
           color: v.color,
           image: ldImages[i],
           offers: offer(`${url}?kolir=${colorSlug(v.color)}`),
@@ -88,11 +92,11 @@ const productLd =
         name: p.name,
         description: p.description,
         image: ldImages,
-        sku: product.id,
+        sku: p.variants[0].sku,
         brand,
         material: p.material,
         color: p.variants[0].color,
-        category: cat.h1,
+        category: googleCategory,
         offers: offer(url),
         ...reviewData,
       };
@@ -115,7 +119,7 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
         <div class="thumbs">
           {photos.map((ph, i) => (
             <button type="button" class="thumb" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Фото ${i + 1}`}>
-              <Image src={ph.image} alt="" widths={[160, 240]} sizes="140px" />
+              <Image src={ph.image} alt={ph.alt} widths={[160, 240]} sizes="140px" />
             </button>
           ))}
         </div>
@@ -136,7 +140,7 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
           <div class="option__head"><span>Колір: <span class="muted" data-color-name>{p.variants[0].color}</span></span></div>
           <div class="swatches">
             {p.variants.map((v, i) => (
-              <button type="button" class="swatch" data-show={i} data-color={v.color} data-slug={colorSlug(v.color)} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <button type="button" class="swatch" data-show={i} data-color={v.color} data-slug={colorSlug(v.color)} data-sku={v.sku} aria-pressed={i === 0 ? 'true' : 'false'}>
                 <span class="swatch__dot" style={`background:${v.swatch}`} aria-hidden="true"></span>{v.color}
               </button>
             ))}
@@ -162,10 +166,11 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
 
       <div class="buy">
         <button type="button" class="btn btn--gold" data-add-to-cart style="width:100%;min-height:56px;font-size:16px">Додати в кошик</button>
-        <p data-cart-note hidden role="status">Онлайн-оформлення скоро запрацює. Щоб замовити зараз, <a href={SITE.instagram} rel="noopener" target="_blank" style="color:var(--gold)">напишіть нам в Instagram</a> — назвіть прикрасу{p.variants.length > 1 ? ', колір' : ''}{p.sizes ? ' і розмір' : ''}.</p>
+        <p data-cart-note hidden role="status">Онлайн-оформлення скоро запрацює. Щоб замовити зараз, <a href={SITE.instagram} rel="noopener" target="_blank" style="color:var(--gold)">напишіть нам в Instagram</a> — вкажіть артикул <b data-cart-sku>{p.variants[0].sku}</b>{p.sizes ? ' і розмір' : ''} у повідомленні.</p>
       </div>
 
       <dl class="specs">
+        <dt>Артикул</dt><dd data-sku-text>{p.variants[0].sku}</dd>
         <dt>Матеріал</dt><dd>{p.material}</dd>
         {p.sizes && <><dt>Розміри</dt><dd>{p.sizes.join(', ')}</dd></>}
         {p.sizeNote && <><dt>Розмір</dt><dd>{p.sizeNote}</dd></>}
@@ -222,6 +227,7 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
     const thumbs = [...root.querySelectorAll<HTMLButtonElement>('.thumb')];
     const swatches = [...root.querySelectorAll<HTMLButtonElement>('.swatch')];
     const colorName = root.querySelector<HTMLElement>('[data-color-name]');
+    const skuEls = [...root.querySelectorAll<HTMLElement>('[data-sku-text], [data-cart-sku]')];
 
     const show = (i: number) => {
       photos.forEach((ph, k) => (ph.hidden = k !== i));
@@ -229,6 +235,7 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
       swatches.forEach((s, k) => s.setAttribute('aria-pressed', String(k === i)));
       const sw = swatches[i];
       if (sw && colorName) colorName.textContent = sw.dataset.color ?? '';
+      if (sw?.dataset.sku) skuEls.forEach((el) => (el.textContent = sw.dataset.sku ?? ''));
     };
     [...thumbs, ...swatches].forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.show))));
 

@@ -6,14 +6,18 @@ category: rings
 pair: false
 price: 329
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "R03"
 sizes: [8, 9, 10, 11]
 filterColors: ["Чорний", "Сріблястий"]
 variants:
   - color: "Чорний"
+    sku: "R03-BK"
     swatch: "#1b1b1d"
     image: ./images/rymski-chorne.jpg
     alt: "Чорне сталеве кільце з римськими цифрами"
   - color: "Сріблястий"
+    sku: "R03-SL"
     swatch: "#c0c3c7"
     image: ./images/rymski-sriblyaste.jpg
     alt: "Два сріблясті сталеві кільця з римськими цифрами"

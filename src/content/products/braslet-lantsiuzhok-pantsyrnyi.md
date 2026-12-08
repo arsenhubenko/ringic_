@@ -1,18 +1,22 @@
 ---
 name: "Браслет-ланцюжок панцирного плетіння"
-seoTitle: "Браслет-ланцюжок панцирного плетіння зі сталі — золотистий, чорний | ringic"
+seoTitle: "Браслет-ланцюжок панцирний зі сталі — золотистий, чорний | ringic"
 description: "Браслет-ланцюжок панцирного плетіння з нержавіючої сталі: золотистий або чорний. Застібка-карабін, подовжувач."
 category: bracelets
 pair: false
 price: 349
 material: "Нержавіюча сталь"
+filterMaterial: "Нержавіюча сталь"
+sku: "B04"
 filterColors: ["Золотистий", "Чорний"]
 variants:
   - color: "Золотистий"
+    sku: "B04-GD"
     swatch: "#c9a35c"
     image: ./images/lantsiuzhok-zolotyi.jpg
     alt: "Золотистий сталевий браслет-ланцюжок панцирного плетіння"
   - color: "Чорний"
+    sku: "B04-BK"
     swatch: "#1b1b1d"
     image: ./images/lantsiuzhok-chornyi.jpg
     alt: "Чорний сталевий браслет-ланцюжок панцирного плетіння"

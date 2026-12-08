@@ -102,6 +102,16 @@ export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   },
 };
 
+/**
+ * Категорії товарів у таксономії Google (для поля category у розмітці Product).
+ * На сайті показуються наші назви категорій, ці — лише для пошукових систем.
+ */
+export const GOOGLE_CATEGORY: Record<Exclude<CategoryKey, 'couples'>, string> = {
+  rings: 'Apparel & Accessories > Jewelry > Rings',
+  bracelets: 'Apparel & Accessories > Jewelry > Bracelets',
+  pendants: 'Apparel & Accessories > Jewelry > Necklaces',
+};
+
 export const MENU: CategoryKey[] = ['rings', 'bracelets', 'pendants', 'couples'];
 
 // Розмірна сітка кілець (з Instagram ringic).

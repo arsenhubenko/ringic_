@@ -6,14 +6,18 @@ category: rings
 pair: false
 price: 249
 material: "Титанова сталь"
+filterMaterial: "Титанова сталь"
+sku: "R01"
 sizes: [8, 9, 10, 11]
 filterColors: ["Чорний", "Золотистий"]
 variants:
   - color: "Чорний"
+    sku: "R01-BK"
     swatch: "#1b1b1d"
     image: ./images/tonke-chorne.jpg
     alt: "Тонке чорне гладке кільце з титанової сталі"
   - color: "Золотистий"
+    sku: "R01-GD"
     swatch: "#c9a35c"
     image: ./images/tonke-zolotyste.jpg
     alt: "Два тонкі золотисті кільця з титанової сталі"

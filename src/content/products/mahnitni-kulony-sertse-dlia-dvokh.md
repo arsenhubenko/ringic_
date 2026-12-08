@@ -6,9 +6,12 @@ category: pendants
 pair: true
 price: 299
 material: "Сплав із магнітом, сталевий ланцюжок, вощений шнурок"
+filterMaterial: "Сплав"
+sku: "P01"
 filterColors: ["Сріблястий", "Чорний"]
 variants:
   - color: "Сріблястий + графітовий"
+    sku: "P01-SLGR"
     swatch: "#5a5d61"
     image: ./images/kulony-sertse.jpg
     alt: "Парні магнітні кулони у формі серця на ланцюжку і шнурку"

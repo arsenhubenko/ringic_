@@ -6,10 +6,13 @@ category: bracelets
 pair: true
 price: 349
 material: "Говліт, онікс, вулканічна лава, корона зі сплаву"
+filterMaterial: "Натуральний камінь"
+sku: "B02"
 sizeNote: "На еластичній резинці"
 filterColors: ["Білий", "Чорний", "Золотистий"]
 variants:
   - color: "Білий + чорний"
+    sku: "B02-WHBK"
     swatch: "#eeeae3"
     image: ./images/braslety-korony.jpg
     alt: "Парні браслети з білого говліту і чорного оніксу з золотистими коронами"
