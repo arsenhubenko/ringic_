@@ -11,7 +11,8 @@ interface Props {
 const { review, showProduct = true } = Astro.props;
 const r = review.data;
 const { Content } = await render(review);
-const product = showProduct && r.product ? (await getProducts()).find((p) => p.id === r.product) : undefined;
+const all = showProduct && r.product.length ? await getProducts() : [];
+const products = r.product.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
 ---
 <figure class="review">
   {r.placeholder && <span class="review__draft">Приклад — замінити на справжній відгук</span>}
@@ -23,6 +24,11 @@ const product = showProduct && r.product ? (await getProducts()).find((p) => p.i
   <blockquote class="review__text"><Content /></blockquote>
   <figcaption class="review__meta">
     <strong>{r.author}</strong>{r.city && <span>, {r.city}</span>} · {reviewDate(r.date)} · {r.source}
-    {product && <><br /><a href={productUrl(product)}>{product.data.name}</a></>}
+    {products.length > 0 && (
+      <>
+        <br />
+        {products.map((p, i) => <>{i > 0 && ', '}<a href={productUrl(p)}>{p.data.name}</a></>)}
+      </>
+    )}
   </figcaption>
 </figure>

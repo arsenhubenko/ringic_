@@ -9,10 +9,19 @@ export type Review = CollectionEntry<'reviews'>;
  */
 export async function getReviews(): Promise<Review[]> {
   const all = await getCollection('reviews');
+  // Помилка збірки, якщо відгук посилається на товар, якого немає.
+  const productIds = new Set((await getCollection('products')).map((p) => p.id));
+  for (const r of all) {
+    const missing = r.data.product.filter((id) => !productIds.has(id));
+    if (missing.length) throw new Error(`Відгук ${r.id}: немає товару ${missing.join(', ')}`);
+  }
   return all
     .filter((r) => import.meta.env.DEV || !r.data.placeholder)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
+
+/** Відгуки про конкретний товар (відгук про кілька товарів входить у кожен). */
+export const reviewsFor = (reviews: Review[], productId: string) => reviews.filter((r) => r.data.product.includes(productId));
 
 /** Розмітка відгуків для Google. Чернетки сюди не потрапляють ніколи. */
 export function reviewsLd(reviews: Review[]) {

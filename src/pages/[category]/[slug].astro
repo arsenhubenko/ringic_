@@ -6,7 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import SizeTable from '../../components/SizeTable.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
-import { getReviews, reviewsLd } from '../../lib/reviews';
+import { getReviews, reviewsFor, reviewsLd } from '../../lib/reviews';
 import { CATEGORIES, GOOGLE_CATEGORY, SITE, sizeDiameter } from '../../data/site';
 import { offerShippingLd, returnPolicyLd } from '../../data/policies';
 import { getProducts, categorySlug, productUrl, type Product } from '../../lib/products';
@@ -36,7 +36,7 @@ const related = all
   .sort((a, b) => Number(b.data.category === p.category) - Number(a.data.category === p.category) || a.data.order - b.data.order)
   .slice(0, 4);
 
-const productReviews = (await getReviews()).filter((r) => r.data.product === product.id);
+const productReviews = reviewsFor(await getReviews(), product.id);
 const reviewData = reviewsLd(productReviews);
 
 const crumbs = [

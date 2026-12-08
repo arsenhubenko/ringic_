@@ -79,8 +79,12 @@ const reviews = defineCollection({
     author: z.string(), // ім'я або підпис, як дозволив покупець
     city: z.string().optional(),
     date: z.coerce.date(), // коли покупець написав відгук
-    // Адреса товару (назва файлу без .md). Без неї відгук — про магазин загалом.
-    product: z.string().optional(),
+    // Адреса товару (назва файлу без .md) або кілька: product: ["a", "b"].
+    // Без неї відгук — про магазин загалом. У коді завжди масив (порожній, якщо товару немає).
+    product: z
+      .union([z.string(), z.array(z.string()).min(1)])
+      .optional()
+      .transform((v) => (v === undefined ? [] : Array.isArray(v) ? v : [v])),
     // Оцінка 1–5 — ЛИШЕ якщо її поставив сам покупець. Інакше рядок не пишемо.
     rating: z.number().int().min(1).max(5).optional(),
     source: z.string().default('Instagram'),
