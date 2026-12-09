@@ -72,6 +72,27 @@ public/                ← файли «як є»: robots.txt, favicon, og-defau
 - Номер — наступний вільний у категорії. Він закріплюється за товаром назавжди; номери видалених товарів **не перевикористовуються**.
 - Кольори: `BK` чорний, `GD` золотистий, `SL` сріблястий, `BL` синій, `WH` білий, `GR` графітовий. Якщо кольорів два — коди пишуться разом: `BKGD`.
 
+Зайняті артикули (наступні вільні: R08, B06, P05):
+
+| Товар | Артикули |
+|---|---|
+| tonke-hladke-kiltse | R01-BK, R01-GD |
+| kiltse-spiner-z-lantsiuzhkom | R02-GD, R02-BL |
+| kiltse-z-rymskymy-tsyframy | R03-BK, R03-SL |
+| chorne-kiltse-iz-synoiu-smuhoiu | R04-BKBL |
+| kiltse-z-cherepom | R05-BK |
+| kiltse-z-keltskym-ornamentom | R06-BKGD |
+| kiltse-z-drakonom | R07-BKGD |
+| parni-braslety-in-yan | B01-BKWH |
+| parni-braslety-z-koronamy | B02-WHBK |
+| parni-braslety-sontse-i-misiats | B03-SL |
+| braslet-lantsiuzhok-pantsyrnyi (тонкий золотистий) | B04-GD |
+| braslet-lantsiuzhok-chornyi-masyvnyi | B05-BK |
+| mahnitni-kulony-sertse-dlia-dvokh | P01-SLGR |
+| parni-kulony-in-yan | P02-GD |
+| kulon-smailyk | P03-SL |
+| kulon-keltskyi-vuzol | P04-SL, P04-BK |
+
 У товарі поле `sku` — база (`R04`), у кожному варіанті — повний артикул (`R04-BKBL`). Артикул показується в характеристиках і змінюється при виборі кольору; його ж просимо вказати в повідомленні при замовленні. Якщо артикул варіанта не починається з бази товару, збірка покаже помилку.
 
 ## Як додати відгук
