@@ -13,8 +13,13 @@ variants:
   - color: "Сріблястий"
     sku: "P03-SL"
     swatch: "#c0c3c7"
-    image: ./images/kulon-smailyk.jpg
-    alt: "Сріблястий кулон-смайлик на тонкому сталевому ланцюжку"
+    image: ./images/kulon-smailyk-1.jpg
+    alt: "Сріблястий кулон-смайлик із хрестиками замість очей на тонкому сталевому ланцюжку"
+gallery:
+  - image: ./images/kulon-smailyk-2.jpg
+    alt: "Кулон-смайлик на ланцюжку на шиї чоловіка в темній футболці"
+  - image: ./images/kulon-smailyk-3.jpg
+    alt: "Кулон-смайлик на ланцюжку у подарунковій коробочці з бантом"
 specs:
   - label: "Довжина ланцюжка"
     value: "50 см"

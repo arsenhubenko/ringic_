@@ -13,8 +13,13 @@ variants:
   - color: "Сріблястий"
     sku: "B03-SL"
     swatch: "#c0c3c7"
-    image: ./images/braslety-sontse-misiats.jpg
-    alt: "Сталеві парні браслети з підвісками сонце і місяць і магнітним серцем"
+    image: ./images/parni-braslety-sontse-misiats-1.jpg
+    alt: "Сталеві парні браслети з підвісками сонце і місяць і магнітним серцем на камені"
+gallery:
+  - image: ./images/parni-braslety-sontse-misiats-2.jpg
+    alt: "Браслети сонце і місяць на руках двох людей, половинки серця з'єднані"
+  - image: ./images/parni-braslety-sontse-misiats-3.jpg
+    alt: "Парні браслети сонце і місяць у подарунковій коробочці з бордовим бантом"
 specs:
   - label: "Довжина"
     value: "22 см"

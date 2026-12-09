@@ -5,3 +5,6 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Сирі фото перед перенесенням у товари
+photos/

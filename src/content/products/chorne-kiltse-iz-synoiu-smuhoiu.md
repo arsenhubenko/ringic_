@@ -14,8 +14,15 @@ variants:
   - color: "Чорний із синім"
     sku: "R04-BKBL"
     swatch: "#3d6fd6"
-    image: ./images/synia-smuha.jpg
-    alt: "Матове чорне вольфрамове кільце з синьою смугою по центру"
+    image: ./images/chorne-kiltse-synia-smuha-1.jpg
+    alt: "Матове чорне вольфрамове кільце з синьою смугою та синьою внутрішньою стороною"
+gallery:
+  - image: ./images/chorne-kiltse-synia-smuha-2.jpg
+    alt: "Чорне вольфрамове кільце із синьою смугою на пальці"
+  - image: ./images/chorne-kiltse-synia-smuha-3.jpg
+    alt: "Синя смуга по центру і синя внутрішня сторона чорного кільця з карбіду вольфраму, крупний план"
+  - image: ./images/chorne-kiltse-synia-smuha-4.jpg
+    alt: "Чорне кільце із синьою смугою у подарунковій коробочці з бордовим бантом"
 specs:
   - label: "Ширина"
     value: "8 мм"

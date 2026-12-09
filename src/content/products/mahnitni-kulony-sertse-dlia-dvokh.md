@@ -13,8 +13,15 @@ variants:
   - color: "Сріблястий + графітовий"
     sku: "P01-SLGR"
     swatch: "#5a5d61"
-    image: ./images/kulony-sertse.jpg
-    alt: "Парні магнітні кулони у формі серця на ланцюжку і шнурку"
+    image: ./images/mahnitni-kulony-sertse-1.jpg
+    alt: "Магнітні кулони-половинки серця на сталевому ланцюжку й чорному шнурку"
+gallery:
+  - image: ./images/mahnitni-kulony-sertse-2.jpg
+    alt: "Половинка магнітного серця на чорному шнурку на шиї чоловіка"
+  - image: ./images/mahnitni-kulony-sertse-3.jpg
+    alt: "Дві гранені половинки серця з магнітом, з'єднані разом, крупним планом"
+  - image: ./images/mahnitni-kulony-sertse-4.jpg
+    alt: "Парні магнітні кулони-серце у подарунковій коробочці"
 specs:
   - label: "Довжина ланцюжка і шнурка"
     value: "60 см"

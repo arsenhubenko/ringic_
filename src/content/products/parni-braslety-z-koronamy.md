@@ -14,11 +14,15 @@ variants:
   - color: "Білий + чорний"
     sku: "B02-WHBK"
     swatch: "#eeeae3"
-    image: ./images/braslety-korony.jpg
-    alt: "Парні браслети з білого говліту і чорного оніксу з золотистими коронами"
+    image: ./images/parni-braslety-korony-1.jpg
+    alt: "Парні браслети з білого говліту та чорного оніксу з лавою із золотистими коронами"
 gallery:
-  - image: ./images/braslety-korony-2.jpg
-    alt: "Білий і чорний браслети з каменю з коронами на темному тлі"
+  - image: ./images/parni-braslety-korony-2.jpg
+    alt: "Браслети з коронами з чорного й білого каменю на руках пари"
+  - image: ./images/parni-braslety-korony-3.jpg
+    alt: "Золотисті корони на намистинах говліту, оніксу й вулканічної лави крупним планом"
+  - image: ./images/parni-braslety-korony-4.jpg
+    alt: "Два браслети з каменю з коронами у подарунковій коробочці"
 specs:
   - label: "Довжина по колу"
     value: "≈ 19 см (діаметр 6 см)"

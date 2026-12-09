@@ -14,13 +14,26 @@ variants:
   - color: "Золотистий ланцюжок"
     sku: "R02-GD"
     swatch: "#c9a35c"
-    image: ./images/spiner-zolotyi.jpg
-    alt: "Чорне кільце-спінер із золотистим ланцюжком, що обертається"
+    image: ./images/kiltse-spiner-zolotyi-lantsiuzhok-1.jpg
+    alt: "Чорне сталеве кільце-спінер із золотистим ланцюжком, що обертається, на світлому камені"
   - color: "Синій ланцюжок"
     sku: "R02-BL"
     swatch: "#3d6fd6"
-    image: ./images/spiner-synii.jpg
-    alt: "Сталеве кільце-спінер із синім ланцюжком, що обертається"
+    image: ./images/kiltse-spiner-synii-lantsiuzhok-1.jpg
+    alt: "Чорне сталеве кільце-спінер із синім ланцюжком, що обертається, на світлому камені"
+gallery:
+  - image: ./images/kiltse-spiner-zolotyi-lantsiuzhok-2.jpg
+    alt: "Чорне кільце-антистрес із золотистим ланцюжком на пальці"
+  - image: ./images/kiltse-spiner-zolotyi-lantsiuzhok-3.jpg
+    alt: "Золотистий ланцюжок на чорному сталевому кільці-спінері крупним планом"
+  - image: ./images/kiltse-spiner-zolotyi-lantsiuzhok-4.jpg
+    alt: "Чорне кільце-спінер із золотистим ланцюжком у подарунковій коробочці"
+  - image: ./images/kiltse-spiner-synii-lantsiuzhok-2.jpg
+    alt: "Чорне кільце-антистрес із синім ланцюжком на пальці"
+  - image: ./images/kiltse-spiner-synii-lantsiuzhok-3.jpg
+    alt: "Синій ланцюжок і рифлені краї чорного кільця-спінера крупним планом"
+  - image: ./images/kiltse-spiner-synii-lantsiuzhok-4.jpg
+    alt: "Чорне кільце-спінер із синім ланцюжком у подарунковій коробочці"
 specs:
   - label: "Ширина"
     value: "8 мм"

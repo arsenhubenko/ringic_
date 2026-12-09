@@ -14,13 +14,26 @@ variants:
   - color: "Чорний"
     sku: "R01-BK"
     swatch: "#1b1b1d"
-    image: ./images/tonke-chorne.jpg
-    alt: "Тонке чорне гладке кільце з титанової сталі"
+    image: ./images/tonke-kiltse-chorne-1.jpg
+    alt: "Тонке чорне гладке кільце з титанової сталі зі скошеними краями на світлому камені"
   - color: "Золотистий"
     sku: "R01-GD"
     swatch: "#c9a35c"
-    image: ./images/tonke-zolotyste.jpg
-    alt: "Два тонкі золотисті кільця з титанової сталі"
+    image: ./images/tonke-kiltse-zolotyste-1.jpg
+    alt: "Тонке золотисте гладке кільце з титанової сталі зі скошеними краями на світлому камені"
+gallery:
+  - image: ./images/tonke-kiltse-chorne-2.jpg
+    alt: "Тонке чорне кільце з титанової сталі на пальці чоловічої руки"
+  - image: ./images/tonke-kiltse-chorne-3.jpg
+    alt: "Чорне гладке кільце з титанової сталі крупним планом на темному сланці"
+  - image: ./images/tonke-kiltse-chorne-4.jpg
+    alt: "Тонке чорне кільце у подарунковій коробочці з бордовим бантом"
+  - image: ./images/tonke-kiltse-zolotyste-2.jpg
+    alt: "Тонке золотисте кільце з титанової сталі на пальці"
+  - image: ./images/tonke-kiltse-zolotyste-3.jpg
+    alt: "Золотисте гладке кільце з титанової сталі крупним планом на темному сланці"
+  - image: ./images/tonke-kiltse-zolotyste-4.jpg
+    alt: "Тонке золотисте кільце у подарунковій коробочці з бордовим бантом"
 specs:
   - label: "Ширина"
     value: "4 мм"

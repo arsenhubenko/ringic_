@@ -14,13 +14,26 @@ variants:
   - color: "Чорний"
     sku: "R03-BK"
     swatch: "#1b1b1d"
-    image: ./images/rymski-chorne.jpg
-    alt: "Чорне сталеве кільце з римськими цифрами"
+    image: ./images/kiltse-rymski-tsyfry-chorne-1.jpg
+    alt: "Чорне сталеве кільце з рельєфними римськими цифрами на світлому камені"
   - color: "Сріблястий"
     sku: "R03-SL"
     swatch: "#c0c3c7"
-    image: ./images/rymski-sriblyaste.jpg
-    alt: "Два сріблясті сталеві кільця з римськими цифрами"
+    image: ./images/kiltse-rymski-tsyfry-sribliaste-1.jpg
+    alt: "Сріблясте кільце з нержавіючої сталі з римськими цифрами на світлому камені"
+gallery:
+  - image: ./images/kiltse-rymski-tsyfry-chorne-2.jpg
+    alt: "Чорне кільце з римськими цифрами на пальці"
+  - image: ./images/kiltse-rymski-tsyfry-chorne-3.jpg
+    alt: "Римські цифри на матовому чорному кільці зі сталі крупним планом"
+  - image: ./images/kiltse-rymski-tsyfry-chorne-4.jpg
+    alt: "Чорне кільце з римськими цифрами у подарунковій коробочці з бантом"
+  - image: ./images/kiltse-rymski-tsyfry-sribliaste-2.jpg
+    alt: "Сріблясте сталеве кільце з римськими цифрами на пальці"
+  - image: ./images/kiltse-rymski-tsyfry-sribliaste-3.jpg
+    alt: "Рельєфні римські цифри на сріблястому сталевому кільці крупним планом"
+  - image: ./images/kiltse-rymski-tsyfry-sribliaste-4.jpg
+    alt: "Сріблясте кільце з римськими цифрами у подарунковій коробочці з бантом"
 specs:
   - label: "Ширина"
     value: "6 мм"

@@ -14,8 +14,13 @@ variants:
   - color: "Чорний із золотистим"
     sku: "R07-BKGD"
     swatch: "#c9a35c"
-    image: ./images/drakon.jpg
-    alt: "Чорне сталеве кільце із золотистим драконом"
+    image: ./images/kiltse-drakon-1.jpg
+    alt: "Чорне сталеве кільце із золотистим драконом на світлому камені"
+gallery:
+  - image: ./images/kiltse-drakon-2.jpg
+    alt: "Чорне кільце із золотистим драконом на пальці"
+  - image: ./images/kiltse-drakon-3.jpg
+    alt: "Чорне кільце з драконом у подарунковій коробочці з бордовим бантом"
 specs:
   - label: "Ширина"
     value: "8 мм"

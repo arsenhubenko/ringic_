@@ -13,8 +13,15 @@ variants:
   - color: "Золотистий"
     sku: "P02-GD"
     swatch: "#c9a35c"
-    image: ./images/kulony-in-yan.jpg
+    image: ./images/parni-kulony-in-yan-1.jpg
     alt: "Парні кулони інь-ян з чорною і білою емаллю на золотистих ланцюжках"
+gallery:
+  - image: ./images/parni-kulony-in-yan-2.jpg
+    alt: "Чорна половинка кулона інь-ян на золотистому ланцюжку на шиї"
+  - image: ./images/parni-kulony-in-yan-3.jpg
+    alt: "Половинки інь-ян із золотистою окантовкою крупним планом на темному камені"
+  - image: ./images/parni-kulony-in-yan-4.jpg
+    alt: "Парні кулони інь-ян на ланцюжках у подарунковій коробочці"
 specs:
   - label: "Розмір кулона"
     value: "2 см"

@@ -13,13 +13,18 @@ variants:
   - color: "Золотистий"
     sku: "B04-GD"
     swatch: "#c9a35c"
-    image: ./images/lantsiuzhok-zolotyi.jpg
-    alt: "Золотистий сталевий браслет-ланцюжок панцирного плетіння"
+    image: ./images/braslet-lantsiuzhok-zolotystyi-1.jpg
+    alt: "Золотистий сталевий браслет-ланцюжок панцирного плетіння з карабіном і подовжувачем"
   - color: "Чорний"
     sku: "B04-BK"
     swatch: "#1b1b1d"
-    image: ./images/lantsiuzhok-chornyi.jpg
-    alt: "Чорний сталевий браслет-ланцюжок панцирного плетіння"
+    image: ./images/braslet-lantsiuzhok-chornyi-1.jpg
+    alt: "Чорний сталевий браслет-ланцюжок панцирного плетіння з подовжувачем на сланці"
+gallery:
+  - image: ./images/braslet-lantsiuzhok-zolotystyi-2.jpg
+    alt: "Золотистий браслет-ланцюжок панцирного плетіння на чоловічому зап'ясті"
+  - image: ./images/braslet-lantsiuzhok-chornyi-2.jpg
+    alt: "Чорний браслет-ланцюжок панцирного плетіння на зап'ясті"
 specs:
   - label: "Довжина"
     value: "22 см"

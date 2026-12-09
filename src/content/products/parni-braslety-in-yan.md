@@ -14,8 +14,15 @@ variants:
   - color: "Чорний + білий"
     sku: "B01-BKWH"
     swatch: "#1b1b1d"
-    image: ./images/braslety-in-yan.jpg
-    alt: "Плетені парні браслети з чорною і білою половинками знака інь-ян"
+    image: ./images/parni-braslety-in-yan-1.jpg
+    alt: "Чорний і білий плетені браслети з половинками знака інь-ян, складеними разом"
+gallery:
+  - image: ./images/parni-braslety-in-yan-2.jpg
+    alt: "Парні браслети інь-ян на зап'ястях двох людей"
+  - image: ./images/parni-braslety-in-yan-3.jpg
+    alt: "Половинки інь-ян з чорною і білою емаллю та золотисті намистини крупним планом"
+  - image: ./images/parni-braslety-in-yan-4.jpg
+    alt: "Два плетені браслети інь-ян у подарунковій коробочці з бантом"
 specs:
   - label: "Комплект"
     value: "2 браслети"

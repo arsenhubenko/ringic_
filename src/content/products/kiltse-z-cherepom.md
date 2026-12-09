@@ -14,8 +14,13 @@ variants:
   - color: "Чорний"
     sku: "R05-BK"
     swatch: "#1b1b1d"
-    image: ./images/cherep.jpg
-    alt: "Чорне сталеве кільце з гравіюванням черепа"
+    image: ./images/kiltse-cherep-1.jpg
+    alt: "Чорне сталеве кільце зі сріблястим гравіюванням черепа на світлому камені"
+gallery:
+  - image: ./images/kiltse-cherep-2.jpg
+    alt: "Чорне кільце з черепом на пальці"
+  - image: ./images/kiltse-cherep-3.jpg
+    alt: "Чорне кільце з черепом у подарунковій коробочці з бордовим бантом"
 specs:
   - label: "Ширина"
     value: "8 мм"

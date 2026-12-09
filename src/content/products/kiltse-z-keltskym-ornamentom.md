@@ -14,8 +14,15 @@ variants:
   - color: "Чорний із золотистим"
     sku: "R06-BKGD"
     swatch: "#c9a35c"
-    image: ./images/keltskyi-ornament.jpg
-    alt: "Два чорні кільця із золотистим кельтським орнаментом"
+    image: ./images/kiltse-keltskyi-ornament-1.jpg
+    alt: "Чорне сталеве кільце із золотистим кельтським орнаментом на світлому камені"
+gallery:
+  - image: ./images/kiltse-keltskyi-ornament-2.jpg
+    alt: "Чорне кільце з кельтським орнаментом на пальці"
+  - image: ./images/kiltse-keltskyi-ornament-3.jpg
+    alt: "Золотистий кельтський візерунок по колу чорного кільця крупним планом на сланці"
+  - image: ./images/kiltse-keltskyi-ornament-4.jpg
+    alt: "Чорне кільце із золотистим орнаментом у подарунковій коробочці"
 specs:
   - label: "Ширина"
     value: "8 мм"
