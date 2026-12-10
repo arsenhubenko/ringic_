@@ -80,8 +80,7 @@ Bing Site Scan: «Alt attribute for images is missing» на 6 товарах з
 | parni-braslety-in-yan | B01-BKWH |
 | parni-braslety-z-koronamy | B02-WHBK |
 | parni-braslety-sontse-i-misiats | B03-SL |
-| braslet-lantsiuzhok-pantsyrnyi | B04-GD |
-| braslet-lantsiuzhok-chornyi-masyvnyi | B05-BK |
+| braslet-lantsiuzhok-pantsyrnyi | B04-GD, B04-BK |
 | mahnitni-kulony-sertse-dlia-dvokh | P01-SLGR |
 | parni-kulony-in-yan | P02-GD |
 | kulon-smailyk | P03-SL |
@@ -142,7 +141,7 @@ Bing Site Scan: «Alt attribute for images is missing» на 6 товарах з
 - папку `photos/` після перенесення видалити (і додати `photos/` у `.gitignore`).
 Перевірити `npm run build`, переглянути кілька товарів у `npm run dev` (головне фото квадратне, обрізається по центру), закомітити.
 
-# 12. [x] Розділити браслет-ланцюжок B04 на два окремі товари
+# 12. [ ] Розділити браслет-ланцюжок B04 на два окремі товари
 Золотистий і чорний — різні ланцюжки: схоже плетіння, але чорний масивніший і коротший, золотистий тонший і довший.
 Нові фото вже імпортовані (пункт 11 виконано, папки `photos/` більше немає) — фото чорного зараз лежать у товарі `braslet-lantsiuzhok-pantsyrnyi` як варіант «Чорний» та/або в його `gallery`.
 
@@ -181,3 +180,13 @@ Bing Site Scan: «Alt attribute for images is missing» на 6 товарах з
 - перевірити лендинги `/cholovichi-prykrasy/`, `/kabluchky/chorni/`, `podarunky.astro`, блог `relatedProducts` — щоб чорний ланцюжок з'являвся там, де логічно (чоловічі прикраси, чорні прикраси);
 - `src/pages/index.astro` бере фото браслетів з `braslet-lantsiuzhok-pantsyrnyi` — перевірити, що працює.
 Після push: надіслати нову адресу чорного браслета на індексацію (Google «Перевірка URL», Bing URL Submission), а також оновлену сторінку золотистого.
+
+# 13. [x] Розширені описи товарів
+Файл `OPYSY.md` у корені проєкту: для кожного з 16 товарів замінити тіло .md (текст під frontmatter) на текст із файлу; виконати позначки «specs:» там, де вони є. `description` у frontmatter перевірити: якщо він суперечить новому тексту (напр. «пориста лава»), підправити, ≤170 символів.
+Посилання всередині текстів перевірити (`npm run build` + клік у `npm run dev`), особливо на нову статтю і B05.
+Після виконання `OPYSY.md` видалити.
+
+# 14. [x] Стаття «Кільце-антистрес»
+Файл `kiltse-antystres-yak-pratsiuie.md` покласти в `src/content/blog/`. Перевірити посилання на Instagram (взяти з `SITE.instagram`), формат статті з пункту 5 (дата, зміст, H2-питання) — стаття вже написана під нього.
+Після push: надіслати `/blog/kiltse-antystres-yak-pratsiuie/` на індексацію в Google і Bing.
+Оновити контент-план: стаття №16 опублікована 10.12.2026.
