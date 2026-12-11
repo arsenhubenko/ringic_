@@ -181,12 +181,18 @@ Bing Site Scan: «Alt attribute for images is missing» на 6 товарах з
 - `src/pages/index.astro` бере фото браслетів з `braslet-lantsiuzhok-pantsyrnyi` — перевірити, що працює.
 Після push: надіслати нову адресу чорного браслета на індексацію (Google «Перевірка URL», Bing URL Submission), а також оновлену сторінку золотистого.
 
-# 13. [x] Розширені описи товарів
+# 13. [ ] Розширені описи товарів
 Файл `OPYSY.md` у корені проєкту: для кожного з 16 товарів замінити тіло .md (текст під frontmatter) на текст із файлу; виконати позначки «specs:» там, де вони є. `description` у frontmatter перевірити: якщо він суперечить новому тексту (напр. «пориста лава»), підправити, ≤170 символів.
 Посилання всередині текстів перевірити (`npm run build` + клік у `npm run dev`), особливо на нову статтю і B05.
 Після виконання `OPYSY.md` видалити.
 
-# 14. [x] Стаття «Кільце-антистрес»
+# 14. [ ] Стаття «Кільце-антистрес»
 Файл `kiltse-antystres-yak-pratsiuie.md` покласти в `src/content/blog/`. Перевірити посилання на Instagram (взяти з `SITE.instagram`), формат статті з пункту 5 (дата, зміст, H2-питання) — стаття вже написана під нього.
 Після push: надіслати `/blog/kiltse-antystres-yak-pratsiuie/` на індексацію в Google і Bing.
 Оновити контент-план: стаття №16 опублікована 10.12.2026.
+
+# 15. [x] Стаття «Що подарувати хлопцю на Новий рік і Різдво»
+Файл `shcho-podaruvaty-khloptsiu-na-novyi-rik.md` покласти в `src/content/blog/`.
+Перевірити всі внутрішні посилання (`npm run build` + клік у `npm run dev`), особливо `/braslety/braslet-lantsiuzhok-chornyi-masyvnyi/` (з'являється після пункту 12) і `/kabluchky/tonke-hladke-kiltse/?kolir=chornyi`.
+На сторінці `/podarunky/` додати посилання на цю статтю (вгорі або в блоці «для хлопця»), а в статті «Кільце-антистрес» — нічого не міняти.
+Після push: одразу надіслати `/blog/shcho-podaruvaty-khloptsiu-na-novyi-rik/` на індексацію в Google і Bing.

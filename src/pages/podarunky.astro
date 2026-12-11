@@ -26,7 +26,7 @@ const crumbs = [
   { name: 'Подарунки', path: '/podarunky/' },
 ];
 const sections = [
-  { id: 'khloptsiu', title: 'Подарунок хлопцю', text: 'Чорні сталеві кільця, браслет-ланцюжок, кулони з кельтськими символами. Якщо не знаєте розмір пальця — обирайте браслет або кулон.', items: forHim, more: { href: '/cholovichi-prykrasy/', label: 'Усі чоловічі прикраси' } },
+  { id: 'khloptsiu', title: 'Подарунок хлопцю', text: 'Чорні сталеві кільця, браслет-ланцюжок, кулони з кельтськими символами. Якщо не знаєте розмір пальця — обирайте браслет або кулон.', items: forHim, more: { href: '/cholovichi-prykrasy/', label: 'Усі чоловічі прикраси' }, article: { href: '/blog/shcho-podaruvaty-khloptsiu-na-novyi-rik/', label: 'Що подарувати хлопцю на Новий рік і Різдво: 5 прикрас до 400 грн' } },
   { id: 'divchyni', title: 'Подарунок дівчині', text: 'Тонкі кільця, кільця з римськими цифрами й браслети-ланцюжки, які пасують до щоденного образу.', items: forHer, more: { href: '/kabluchky/', label: 'Усі каблучки' } },
   { id: 'dlia-pary', title: 'Подарунок для пари', text: 'Прикраси з двох половинок: магнітні серця, «Сонце і Місяць», «Інь-ян». Одна — вам, друга — коханій людині.', items: forTwo, more: { href: '/parni-prykrasy/', label: 'Усі парні прикраси' } },
   { id: 'do-300', title: 'Подарунки до 300 гривень', text: 'Недорогі прикраси, які не соромно подарувати: сталь не темніє й довго виглядає як нова.', items: under300, more: { href: '/kabluchky/', label: 'До каталогу' } },
@@ -52,7 +52,10 @@ const sections = [
         <h2 class="display h2">{s.title}</h2>
         <a href={s.more.href}>{s.more.label} →</a>
       </div>
-      <p class="muted" style="margin:-16px 0 28px;max-width:640px;line-height:1.6">{s.text}</p>
+      <p class="muted" style="margin:-16px 0 28px;max-width:640px;line-height:1.6">
+        {s.text}
+        {s.article && <><br />Стаття: <a href={s.article.href} style="color:var(--gold)">{s.article.label}</a></>}
+      </p>
       <div class="product-grid">
         {s.items.map((p) => <ProductCard product={p} />)}
       </div>
