@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'ringic',
   tagline: 'Прикраси зі сталі та каменю',
-  instagram: 'https://www.instagram.com/ringic_/',
-  instagramHandle: '@ringic_',
+  instagram: 'https://www.instagram.com/ringic__/',
+  instagramHandle: '@ringic__',
   // Контактна пошта. Впиши справжню, коли буде.
   email: '',
   locale: 'uk_UA',
