@@ -3,7 +3,17 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SizeTable from '../components/SizeTable.astro';
 import { absoluteUrl, breadcrumbLd } from '../lib/seo';
-import { SITE } from '../data/site';
+import { SITE, RING_SIZES, mmToCm, sizeByCircumference } from '../data/site';
+
+// Числа для розділів під таблицею беремо з RING_SIZES, щоб вони не розійшлися з таблицею.
+const s10 = RING_SIZES.find((s) => s.size === 10)!;
+const s65 = sizeByCircumference(65)!;
+const others = RING_SIZES.filter((s) => s !== s65)
+  .sort((a, b) => b.size - a.size)
+  .map((s) => `${mmToCm(s.circumference)} см — розмір ${s.size}`);
+const sizeNumbers = RING_SIZES.map((s) => s.size);
+const sizeList = `${sizeNumbers.slice(0, -1).join(', ')}, ${sizeNumbers.at(-1)}`;
+const sizeRange = `${sizeNumbers[0]}–${sizeNumbers.at(-1)}`;
 
 const crumbs = [
   { name: 'Головна', path: '/' },
@@ -14,15 +24,15 @@ const articleLd = {
   '@type': 'Article',
   headline: 'Як визначити розмір кільця: таблиця розмірів у міліметрах',
   datePublished: '2026-12-04',
-  dateModified: '2026-12-04',
+  dateModified: '2026-12-18',
   inLanguage: 'uk',
   mainEntityOfPage: absoluteUrl('/rozmirna-sitka/', Astro.site),
   author: { '@type': 'Organization', name: SITE.name },
 };
 ---
 <Base
-  title="Як визначити розмір кільця: таблиця розмірів у мм | ringic"
-  description="Розмірна сітка кілець: діаметр і охоплення пальця в міліметрах для розмірів 8–11. Два способи виміряти розмір кільця вдома."
+  title="Розмірна сітка кілець: таблиця розмірів у мм і см | ringic"
+  description="Таблиця розмірів кілець: діаметр у мм, охоплення пальця в мм і см, що означають розміри 8–11 і як виміряти розмір кільця вдома."
   jsonLd={[breadcrumbLd(crumbs, Astro.site), articleLd]}
 >
   <Breadcrumbs crumbs={crumbs} />
@@ -34,6 +44,15 @@ const articleLd = {
 
       <h2>Таблиця розмірів</h2>
       <SizeTable />
+
+      <h2>Що означають розміри {sizeList}?</h2>
+      <p>Номери {sizeRange} — це американська система розмірів (US), у якій зазвичай маркують сталеві кільця. В Україні ж розмір кільця — це його внутрішній діаметр у міліметрах. Щоб перевести один в інший, дивіться колонку «Діаметр кільця» в таблиці вище.</p>
+
+      <h2>Розмір кільця {s10.size} — це який?</h2>
+      <p>Розмір {s10.size} — це кільце з внутрішнім діаметром {s10.diameter} мм, тобто український розмір {s10.diameter}. Воно підходить на палець з охопленням {s10.circumference} мм ({mmToCm(s10.circumference)} см).</p>
+
+      <h2>Охоплення пальця 6,5 см — який це розмір?</h2>
+      <p>Охоплення {mmToCm(s65.circumference)} см відповідає розміру {s65.size} (діаметр {s65.diameter} мм). Якщо охоплення {others.join(', ')}. Якщо результат на межі двох розмірів, беріть більший.</p>
 
       <h2>Спосіб 1: виміряти палець ниткою</h2>
       <ol>

@@ -1,14 +1,30 @@
 ---
 import CatalogView from '../../components/CatalogView.astro';
 import { CATEGORIES, LANDINGS } from '../../data/site';
-import { getProducts } from '../../lib/products';
+import { getProducts, productUrl } from '../../lib/products';
 
 const info = LANDINGS.blackRings;
 const items = (await getProducts()).filter((p) => p.data.category === 'rings' && p.data.filterColors.includes('Чорний'));
+// Посилання на товари в розділах «для чоловіка / для жінки».
+const url = (id: string, kolir?: string) => {
+  const p = items.find((x) => x.id === id);
+  if (!p) throw new Error(`Чорні каблучки: немає товару ${id}`);
+  return productUrl(p) + (kolir ? `?kolir=${kolir}` : '');
+};
+
 const crumbs = [
   { name: 'Головна', path: '/' },
   { name: CATEGORIES.rings.h1, path: CATEGORIES.rings.path },
   { name: info.h1, path: info.path },
 ];
 ---
-<CatalogView info={info} items={items} crumbs={crumbs} active="rings" />
+<CatalogView info={info} items={items} crumbs={crumbs} active="rings">
+  <section class="seo-text">
+    <h2 class="display">Чорне кільце для чоловіка</h2>
+    <p>Чоловіки найчастіше обирають широкі кільця 8 мм: вони виглядають масивно і впевнено сидять на пальці. Найміцніше — <a href={url('chorne-kiltse-iz-synoiu-smuhoiu')}>вольфрамове із синьою смугою</a>: карбід вольфраму майже неможливо подряпати, а синю вставку видно, лише коли кільце повертається на пальці. Для виразного стилю — кільця з <a href={url('kiltse-z-drakonom')}>драконом</a>, <a href={url('kiltse-z-cherepom')}>черепом</a> чи <a href={url('kiltse-z-keltskym-ornamentom')}>кельтським орнаментом</a>: візерунок вигравіюваний або лежить у жолобку, тож кільце не чіпляється за одяг.</p>
+  </section>
+  <section class="seo-text">
+    <h2 class="display">Чорне кільце для жінки</h2>
+    <p>На жіночій руці краще виглядають вузькі кільця. <a href={url('tonke-hladke-kiltse', 'chornyi')}>Тонке гладке кільце</a> шириною 4 мм — строге й елегантне, на пальці майже не відчувається. <a href={url('kiltse-z-rymskymy-tsyframy', 'chornyi')}>Кільце з римськими цифрами</a> шириною 6 мм — трохи помітніше, з делікатним, ледь помітним гравіюванням.</p>
+  </section>
+</CatalogView>

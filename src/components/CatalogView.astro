@@ -134,6 +134,8 @@ const jsonLd = [
       </div>
       <p class="empty" data-empty hidden>За цими фільтрами нічого не знайшлося. <button type="button" class="reset" data-filters-reset>Скинути фільтри</button></p>
 
+      <slot />
+
       <section class="seo-text">
         <h2 class="display">{cat.seoHeading}</h2>
         {cat.seoText.map((t) => <p>{t}</p>)}

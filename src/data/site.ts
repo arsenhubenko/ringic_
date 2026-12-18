@@ -124,6 +124,22 @@ export const RING_SIZES: { size: number; diameter: string; circumference: string
 
 export const sizeDiameter = (n: number) => RING_SIZES.find((s) => s.size === n)?.diameter ?? '';
 
+/** Межі діапазону «56–59» числами: [56, 59]. Кома — десятковий роздільник. */
+const rangeNums = (r: string) => r.split('–').map((x) => Number(x.replace(',', '.')));
+
+/** Діапазон у мм -> у см: «56–59» -> «5,6–5,9». */
+export const mmToCm = (r: string) =>
+  rangeNums(r)
+    .map((n) => String(n / 10).replace('.', ','))
+    .join('–');
+
+/** Розмір кільця за охопленням пальця в мм (перший, у діапазон якого потрапляє число). */
+export const sizeByCircumference = (mm: number) =>
+  RING_SIZES.find((s) => {
+    const [lo, hi] = rangeNums(s.circumference);
+    return mm >= lo && mm <= hi;
+  });
+
 /** Посадкові сторінки під окремі пошукові запити. */
 export const LANDINGS = {
   blackRings: {

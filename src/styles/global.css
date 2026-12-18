@@ -166,6 +166,8 @@ button, input, select { font: inherit; color: inherit; }
 .seo-text { margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--line); max-width: 720px; }
 .seo-text h2 { font-size: clamp(28px, 3vw, 36px); }
 .seo-text p { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 16px 0 0; }
+.seo-text a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.seo-text + .seo-text { margin-top: 48px; }
 
 /* ===== Картка товару ===== */
 .product { display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px); align-items: flex-start; padding-block: 24px 72px; }
