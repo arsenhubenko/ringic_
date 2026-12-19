@@ -129,6 +129,8 @@ public/                ← файли «як є»: robots.txt, favicon, og-defau
 - `PUBLIC_GSC_VERIFICATION` — код Search Console (якщо підтверджуєш не через DNS).
 - `PUBLIC_CLARITY_ID` — ID проєкту Microsoft Clarity (необов'язково).
 
+Google Tag Manager підключено напряму в коді: ID контейнера — `gtmId` у `src/data/site.ts`. GA4 налаштовується всередині GTM; якщо так, `PUBLIC_GA_ID` не задавай, інакше перегляди рахуватимуться двічі.
+
 На Cloudflare Pages ці змінні задаються в налаштуваннях проєкту (Settings → Variables).
 
 ## Перевірити перед запуском

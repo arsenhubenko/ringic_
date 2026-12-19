@@ -6,6 +6,9 @@ export const SITE = {
   // Контактна пошта. Впиши справжню, коли буде.
   email: '',
   locale: 'uk_UA',
+  // Контейнер Google Tag Manager. Через нього підключаються GA4 та інші теги.
+  // Порожній рядок = GTM на сайт не підключається.
+  gtmId: 'GTM-NVBF3KRC',
   currency: 'UAH',
 };
 
