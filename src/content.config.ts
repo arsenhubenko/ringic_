@@ -46,7 +46,16 @@ const products = defineCollection({
       specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       // Кому підходить: для сторінок «Чоловічі прикраси» і «Подарунки».
       audience: z.array(z.enum(['Чоловікам', 'Жінкам'])).default(['Чоловікам', 'Жінкам']),
-      inStock: z.boolean().default(true),
+      // Партнерське посилання. Поки його немає, кнопка на сторінці товару — «Запитати, де купити» (Instagram).
+      partner: z
+        .object({
+          url: z.string().url(), // посилання з кабінету партнерської програми
+          shop: z.string(), // назва магазину, як її показувати
+          price: z.number().positive(), // ціна в магазині на дату перевірки, грн
+          checked: z.coerce.date(), // коли перевірено ціну й наявність
+          similar: z.boolean().default(false), // true — у магазині схожа, а не та сама модель
+        })
+        .optional(),
       featured: z.boolean().default(false),
       // Порядок у каталозі: менше число = вище.
       order: z.number().default(100),

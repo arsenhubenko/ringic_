@@ -36,7 +36,6 @@ const Heading = headingLevel;
   </a>
   <Heading class="product-card__name"><a href={url}>{p.name}</a></Heading>
   <div class="product-card__row">
-    <span class="price">{formatPrice(p.price)}</span>
-    <span class="stock">{p.inStock ? 'В наявності' : 'Немає в наявності'}</span>
+    <span class="price" title="Орієнтовна ціна">≈ {formatPrice(p.price)}</span>
   </div>
 </article>

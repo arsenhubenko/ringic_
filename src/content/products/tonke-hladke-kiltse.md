@@ -42,7 +42,6 @@ specs:
   - label: "Стиль"
     value: "Мінімалізм"
 audience: ["Чоловікам", "Жінкам"]
-inStock: true
 order: 1
 ---
 

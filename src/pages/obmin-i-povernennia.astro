@@ -1,33 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { absoluteUrl, breadcrumbLd } from '../lib/seo';
+import { breadcrumbLd } from '../lib/seo';
 import { SITE } from '../data/site';
-import { RETURNS, ORG_ID, returnPolicyLd } from '../data/policies';
+import { RETURNS } from '../data/policies';
 
 const crumbs = [
   { name: 'Головна', path: '/' },
   { name: 'Обмін і повернення', path: '/obmin-i-povernennia/' },
 ];
-const orgLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': absoluteUrl('/', Astro.site) + ORG_ID,
-  name: SITE.name,
-  url: absoluteUrl('/', Astro.site),
-  hasMerchantReturnPolicy: returnPolicyLd(absoluteUrl('/obmin-i-povernennia/', Astro.site)),
-};
 ---
 <Base
   title={`Обмін і повернення прикрас протягом ${RETURNS.days} днів | ringic`}
   description={`Прикрасу належної якості можна обміняти або повернути протягом ${RETURNS.days} днів з моменту отримання. Умови, винятки й порядок повернення.`}
-  jsonLd={[breadcrumbLd(crumbs, Astro.site), orgLd]}
+  jsonLd={[breadcrumbLd(crumbs, Astro.site)]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <article class="container section" style="padding-top:28px">
     <h1 class="display h1">Обмін і повернення</h1>
 
     <div class="prose" style="margin-top:8px">
+      <p class="notice"><strong>Зараз ringic не приймає замовлень.</strong> Умови нижче стосуються прикрас, куплених безпосередньо в нас. Якщо ви купили прикрасу в іншому магазині, звертайтеся щодо обміну до нього.</p>
+
       <p>Буває, що кільце не сіло за розміром або прикраса виглядає наживо не так, як ви уявляли. Відповідно до <a href={RETURNS.lawUrl} rel="noopener" target="_blank">статті 9 Закону України «Про захист прав споживачів»</a>, ви можете обміняти або повернути товар належної якості протягом <strong>{RETURNS.days} днів</strong> з дня покупки чи отримання посилки.</p>
 
       <h2>Коли обмін або повернення можливі</h2>

@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import packaging from '../assets/upakovka.jpg';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProducts } from '../lib/products';
@@ -63,17 +61,10 @@ const sections = [
   ))}
 
   <section class="container section">
-    <div class="split" style="align-items:center;margin-bottom:64px">
-      <Image src={packaging} alt="Подарункові коробочки ringic з атласними бантами" widths={[360, 540, 720]} sizes="(max-width: 760px) 100vw, 500px" />
-      <div>
-        <h2 class="display h2">Уже в подарунковій коробочці</h2>
-        <p class="lead">Кожна прикраса їде в коробочці з атласним бантом — кільце, браслет чи кулон. Додатково пакувати не потрібно.</p>
-      </div>
-    </div>
     <div class="seo-text" style="margin-top:0">
       <h2 class="display">Як обрати прикрасу в подарунок</h2>
       <p>Якщо не знаєте розмір пальця, краще дарувати браслет із регульованою довжиною або кулон. Кільце — коли розмір точно відомий: його можна непомітно виміряти за кільцем, яке людина вже носить, і звірити з <a href="/rozmirna-sitka/" style="color:var(--gold)">розмірною сіткою</a>.</p>
-      <p>Нержавіюча сталь — безпечний вибір: прикраса не темніє, не боїться води і не залишає слідів на шкірі. Якщо розмір не підійде, прикрасу можна обміняти протягом 14 днів — умови на сторінці <a href="/obmin-i-povernennia/" style="color:var(--gold)">«Обмін і повернення»</a>.</p>
+      <p>Нержавіюча сталь — безпечний вибір: прикраса не темніє, не боїться води і не залишає слідів на шкірі. Перед покупкою перевірте в магазині умови обміну на випадок, якщо розмір не підійде.</p>
     </div>
   </section>
 </Base>

@@ -26,7 +26,6 @@ specs:
   - label: "Комплект"
     value: "2 браслети"
 audience: ["Чоловікам", "Жінкам"]
-inStock: true
 order: 12
 ---
 

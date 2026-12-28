@@ -28,7 +28,6 @@ specs:
   - label: "Для кого"
     value: "Унісекс"
 audience: ["Чоловікам", "Жінкам"]
-inStock: true
 order: 22
 ---
 

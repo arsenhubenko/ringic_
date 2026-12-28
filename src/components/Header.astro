@@ -20,11 +20,6 @@ const items = [
     <nav class="main-nav" aria-label="Головне меню">
       {items.map((i) => <a href={i.href} class={i.on ? 'is-active' : undefined} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>)}
     </nav>
-    <div class="header-actions">
-      <span class="icon-btn" aria-hidden="true" title="Кошик недоступний">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>
-      </span>
-    </div>
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Мобільне меню">
     <ul>

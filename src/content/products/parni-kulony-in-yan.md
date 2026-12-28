@@ -30,7 +30,6 @@ specs:
   - label: "Комплект"
     value: "2 кулони на ланцюжках"
 audience: ["Чоловікам", "Жінкам"]
-inStock: true
 order: 21
 ---
 

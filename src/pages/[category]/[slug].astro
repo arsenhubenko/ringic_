@@ -8,7 +8,6 @@ import SizeTable from '../../components/SizeTable.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
 import { getReviews, reviewsFor, reviewsLd } from '../../lib/reviews';
 import { CATEGORIES, GOOGLE_CATEGORY, SITE, sizeDiameter } from '../../data/site';
-import { offerShippingLd, returnPolicyLd } from '../../data/policies';
 import { getProducts, categorySlug, productUrl, type Product } from '../../lib/products';
 import { absoluteUrl, breadcrumbLd, colorSlug, formatPrice } from '../../lib/seo';
 
@@ -48,19 +47,10 @@ const crumbs = [
 const ldImages = await Promise.all(
   photos.map(async (ph) => absoluteUrl((await getImage({ src: ph.image, width: 1200, format: 'jpg' })).src, Astro.site)),
 );
-const offer = (offerUrl: string) => ({
-  '@type': 'Offer',
-  url: absoluteUrl(offerUrl, Astro.site),
-  priceCurrency: SITE.currency,
-  price: p.price,
-  availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-  itemCondition: 'https://schema.org/NewCondition',
-  shippingDetails: offerShippingLd(p.price),
-  hasMerchantReturnPolicy: returnPolicyLd(absoluteUrl('/obmin-i-povernennia/', Astro.site)),
-});
 const googleCategory = GOOGLE_CATEGORY[p.category];
 const brand = { '@type': 'Brand', name: SITE.name };
 
+// Offer (ціна, наявність, доставка) у розмітці немає: самі ми ці прикраси не продаємо.
 // Один колір — звичайний Product. Кілька кольорів — ProductGroup з варіантами:
 // кожен варіант має свою адресу з ?kolir=..., яка відкриває сторінку з потрібним кольором.
 const productLd =
@@ -83,7 +73,7 @@ const productLd =
           sku: v.sku,
           color: v.color,
           image: ldImages[i],
-          offers: offer(`${url}?kolir=${colorSlug(v.color)}`),
+          url: absoluteUrl(`${url}?kolir=${colorSlug(v.color)}`, Astro.site),
         })),
       }
     : {
@@ -97,7 +87,7 @@ const productLd =
         material: p.material,
         color: p.variants[0].color,
         category: googleCategory,
-        offers: offer(url),
+        url: absoluteUrl(url, Astro.site),
         ...reviewData,
       };
 
@@ -130,8 +120,8 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
       <p class="eyebrow" style="margin:0">{p.pair ? 'Парна прикраса' : cat.menu}</p>
       <h1 class="display">{p.name}</h1>
       <div class="price-row">
-        <span class="price">{formatPrice(p.price)}</span>
-        <span class="stock-badge">{p.inStock ? 'В наявності' : 'Немає в наявності'}</span>
+        <span class="price">{p.partner ? formatPrice(p.partner.price) : `≈ ${formatPrice(p.price)}`}</span>
+        <span class="muted" style="font-size:14px">{p.partner ? `ціна в ${p.partner.shop}` : 'орієнтовна ціна'}</span>
       </div>
       <p class="product__lead">{p.description}</p>
 
@@ -165,8 +155,17 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
       )}
 
       <div class="buy">
-        <button type="button" class="btn btn--gold" data-add-to-cart style="width:100%;min-height:56px;font-size:16px">Додати в кошик</button>
-        <p data-cart-note hidden role="status">Онлайн-оформлення скоро запрацює. Щоб замовити зараз, <a href={SITE.instagram} rel="noopener" target="_blank" style="color:var(--gold)">напишіть нам в Instagram</a> — вкажіть артикул <b data-cart-sku>{p.variants[0].sku}</b>{p.sizes ? ' і розмір' : ''} у повідомленні.</p>
+        {p.partner ? (
+          <>
+            <a href={p.partner.url} class="btn btn--gold buy__btn" rel="sponsored nofollow noopener" target="_blank">{p.partner.similar ? 'Дивитися схожу модель' : 'Дивитися в магазині'} ↗</a>
+            <p>{formatPrice(p.partner.price)} у {p.partner.shop}, перевірено {p.partner.checked.toLocaleDateString('uk-UA')}. Ми можемо отримати комісію за покупку.</p>
+          </>
+        ) : (
+          <>
+            <a href={SITE.instagram} class="btn btn--gold buy__btn" rel="noopener" target="_blank">Запитати, де купити</a>
+            <p>Самі ми цю прикрасу зараз не продаємо, але допоможемо знайти таку саму або схожу. Напишіть нам в Instagram артикул <b data-ask-sku>{p.variants[0].sku}</b>{p.sizes ? ' і розмір' : ''}.</p>
+          </>
+        )}
       </div>
 
       <dl class="specs">
@@ -176,7 +175,6 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
         {p.sizeNote && <><dt>Розмір</dt><dd>{p.sizeNote}</dd></>}
         {p.variants.length > 1 && <><dt>Кольори</dt><dd>{p.variants.map((v) => v.color).join(', ')}</dd></>}
         {p.specs.map((s) => <><dt>{s.label}</dt><dd>{s.value}</dd></>)}
-        <dt>Упаковка</dt><dd><a href="/oplata-i-dostavka/#upakovka" style="color:var(--gold)">Подарункова коробочка з бантом</a></dd>
       </dl>
     </div>
   </div>
@@ -227,7 +225,7 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
     const thumbs = [...root.querySelectorAll<HTMLButtonElement>('.thumb')];
     const swatches = [...root.querySelectorAll<HTMLButtonElement>('.swatch')];
     const colorName = root.querySelector<HTMLElement>('[data-color-name]');
-    const skuEls = [...root.querySelectorAll<HTMLElement>('[data-sku-text], [data-cart-sku]')];
+    const skuEls = [...root.querySelectorAll<HTMLElement>('[data-sku-text], [data-ask-sku]')];
 
     const show = (i: number) => {
       photos.forEach((ph, k) => (ph.hidden = k !== i));
@@ -250,12 +248,6 @@ const title = p.seoTitle ?? `${p.name} — ${cat.menu.toLowerCase()} | ringic`;
     const wanted = new URLSearchParams(location.search).get('kolir');
     const pre = swatches.findIndex((sw) => sw.dataset.slug === wanted);
     if (pre > 0) show(pre);
-
-    const addBtn = root.querySelector<HTMLButtonElement>('[data-add-to-cart]');
-    const cartNote = root.querySelector<HTMLElement>('[data-cart-note]');
-    addBtn?.addEventListener('click', () => {
-      if (cartNote) cartNote.hidden = false;
-    });
 
     const sizeName = root.querySelector<HTMLElement>('[data-size-name]');
     const sizeBtns = [...root.querySelectorAll<HTMLButtonElement>('.size-btn')];

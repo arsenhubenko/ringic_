@@ -29,7 +29,6 @@ specs:
   - label: "Довжина"
     value: "До 30 см, регулюється затяжкою"
 audience: ["Чоловікам", "Жінкам"]
-inStock: true
 order: 10
 ---
 

@@ -29,7 +29,6 @@ specs:
   - label: "Поверхня"
     value: "Полірована"
 audience: ["Чоловікам"]
-inStock: true
 featured: true
 order: 7
 ---

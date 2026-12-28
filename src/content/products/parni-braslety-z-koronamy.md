@@ -31,7 +31,6 @@ specs:
   - label: "Розмір"
     value: "Еластична резинка"
 audience: ["Чоловікам", "Жінкам"]
-inStock: true
 order: 11
 ---
 

@@ -31,7 +31,6 @@ specs:
   - label: "Поверхня"
     value: "Матова"
 audience: ["Чоловікам"]
-inStock: true
 featured: true
 order: 4
 ---

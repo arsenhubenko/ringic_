@@ -1,6 +1,6 @@
 # ringic — сайт-магазин прикрас (SEO-полігон)
 
-Статичний сайт на [Astro](https://astro.build). Товари в наявності; онлайн-кошик поки не підключений — кнопка «Додати в кошик» пропонує замовити через Instagram.
+Статичний сайт на [Astro](https://astro.build). Каталог прикрас і блог. Замовлень сайт не приймає: кнопка «Запитати, де купити» веде в Instagram, а якщо в товарі заповнено `partner` — у магазин-партнер.
 
 ## Запуск на своєму комп'ютері
 
@@ -59,7 +59,7 @@ public/                ← файли «як є»: robots.txt, favicon, og-defau
 | `variants` | Кольори товару: назва, артикул варіанта (`sku`), колір кружечка, фото, alt-текст фото |
 | `gallery` | Додаткові фото |
 | `specs` | Додаткові характеристики |
-| `inStock` | `true` — «В наявності», `false` — «Немає в наявності» |
+| `partner` | необов'язково: `url`, `shop`, `price`, `checked` (дата перевірки), `similar: true` для схожої моделі. Без нього кнопка — «Запитати, де купити» |
 | `audience` | Кому: `["Чоловікам", "Жінкам"]` — для сторінок «Чоловічі прикраси» й «Подарунки» |
 | `featured` | `true` — показати на головній |
 | `order` | Порядок у каталозі |
@@ -109,7 +109,7 @@ public/                ← файли «як є»: robots.txt, favicon, og-defau
 
 - Унікальні `title`, `description`, `canonical` на кожній сторінці.
 - Open Graph і картинка для соцмереж (для товарів — фото товару).
-- Розмітка schema.org: Organization, WebSite, BreadcrumbList, CollectionPage + ItemList, Product + Offer (наявність береться з поля inStock), Article, FAQPage.
+- Розмітка schema.org: Organization, WebSite, BreadcrumbList, CollectionPage + ItemList, Product (без Offer: самі не продаємо), Article, FAQPage.
 - Умови доставки (ShippingService) і повернення (MerchantReturnPolicy) на рівні магазину — на сторінках /oplata-i-dostavka/ і /obmin-i-povernennia/. Самі умови лежать у `src/data/policies.ts`: тексти й розмітка беруть їх звідти.
 - `sitemap-index.xml` генерується автоматично, `robots.txt` на нього посилається.
 - Однакова форма адрес (завжди зі слешем у кінці).
