@@ -1,4 +1,5 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -29,11 +30,13 @@ const crumbs = [
   { name: 'Блог', path: '/blog/' },
   { name: d.title, path: url },
 ];
+const coverLd = d.cover && absoluteUrl((await getImage({ src: d.cover, width: 1200, format: 'jpg' })).src, Astro.site);
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: d.title,
   description: d.description,
+  ...(coverLd && { image: [coverLd] }),
   datePublished: d.pubDate.toISOString(),
   dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
   inLanguage: 'uk',
@@ -44,7 +47,7 @@ const articleLd = {
 const fmt = (x: Date) => x.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
 const updated = d.updatedDate ?? d.pubDate;
 ---
-<Base title={d.seoTitle ?? `${d.title} | ringic`} description={d.description} ogType="article" jsonLd={[breadcrumbLd(crumbs, Astro.site), articleLd]}>
+<Base title={d.seoTitle ?? `${d.title} | ringic`} description={d.description} image={d.cover} imageAlt={d.coverAlt} ogType="article" jsonLd={[breadcrumbLd(crumbs, Astro.site), articleLd]}>
   <Breadcrumbs crumbs={crumbs} />
   <article class="container section" style="padding-top:28px">
     <p class="eyebrow">{d.tag}</p>
@@ -53,6 +56,9 @@ const updated = d.updatedDate ?? d.pubDate;
       Опубліковано <time datetime={d.pubDate.toISOString().slice(0, 10)}>{fmt(d.pubDate)}</time>
       · Оновлено <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time>
     </p>
+    {d.cover && d.coverAlt && (
+      <Image src={d.cover} alt={d.coverAlt} widths={[480, 820, 1600]} sizes="(max-width: 860px) 92vw, 820px" width={1600} class="article-cover" loading="eager" fetchpriority="high" />
+    )}
     {toc.length >= 3 && (
       <nav class="toc" aria-labelledby="toc-title">
         <p id="toc-title" class="toc__title">Зміст</p>

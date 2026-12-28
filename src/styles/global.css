@@ -210,6 +210,8 @@ button, input, select { font: inherit; color: inherit; }
 .prose li { margin-top: 6px; }
 .prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--text); }
+.prose img, .article-cover { display: block; width: 100%; height: auto; margin-top: 28px; }
+.article-cover { max-width: 820px; }
 .prose table, .size-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; text-align: left; }
 .prose th, .size-table th { padding: 12px 8px 12px 0; font-weight: 500; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line-strong); }
 .prose td, .size-table td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--line); }

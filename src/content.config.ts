@@ -60,7 +60,7 @@ const products = defineCollection({
 // Статті блогу: один файл .md = одна стаття.
 const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     seoTitle: z.string().optional(),
     description: z.string().max(170),
@@ -69,7 +69,11 @@ const blog = defineCollection({
     tag: z.string(),
     // Адреси товарів, які варто показати під статтею.
     relatedProducts: z.array(z.string()).default([]),
-  }),
+    // Обкладинка (необов'язково): файл у src/content/blog/images/, 16:9, від 1600 px.
+    // Показується у статті, у прев'ю для соцмереж і в розмітці Article.
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
+  }).refine((d) => !d.cover || d.coverAlt, { message: 'Для cover потрібен coverAlt', path: ['coverAlt'] }),
 });
 
 // Відгуки: один файл .md = один відгук. Текст відгуку — під рисками, дослівно.
